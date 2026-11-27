@@ -8,6 +8,7 @@ Pass-free party games for a Pixel Fold lying flat on a restaurant table. 2–4 p
 - Works fully offline (restaurant signal is unreliable).
 - Games are quick to learn (<1 min), turn-based, single-tap friendly.
 - Longer games auto-save and resume.
+- Silent: the app never makes sound or vibrates.
 
 ## Non-goals (v1)
 Online multiplayer, accounts, ads, AI opponents, trivia, hidden-information games.
@@ -87,7 +88,7 @@ Rotation per edge: S=0°, W=90°, N=180°, E=270°.
 - Instant-commit allowed only where a move is a single unambiguous tap (tic-tac-toe cell, dots line).
 - **Take-back**: a player may undo their own last move until the next player acts. Button lives on the mover's strip and disappears once the next move is made. No deeper rewind. Each take-back undoes one move; when a turn has several moves (dots and boxes bonus lines), repeated taps step back through them one at a time, but never past the start of that turn.
 - Large touch targets (≥ 48dp), high-contrast palette, color + shape for player identity (colorblind-safe).
-- Sound off by default.
+- **No sound or vibration, ever.** This is a design tenet: the app is used in restaurants, and a phone buzzing flat on a table is audible too. No audio, no sound effects, no haptics, no option to enable them. Use visual feedback only.
 
 ## v1 Games
 | Game | Players | Seats | Notes |

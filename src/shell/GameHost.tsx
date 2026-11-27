@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { AnyGame, Edge, Result } from '../core/types';
 import { deleteSave, putSave, type HistoryEntry, type SavedGame } from '../core/storage';
+import { useWakeLock } from '../core/device';
 import { Table } from './Table';
 import { PlayerStrip } from './PlayerStrip';
 import { Menu } from './Menu';
@@ -21,6 +22,7 @@ export function GameHost({ game, save, onHome, onRematch }: Props) {
   const [history, setHistory] = useState<HistoryEntry[]>(save.history);
   const [lock, setLock] = useState(() => save.lock ?? turnStart(save.history));
   const [menuEdge, setMenuEdge] = useState<Edge | null>(null);
+  useWakeLock();
 
   const state = useMemo(
     () => history.reduce((s, h) => game.applyMove(s, h.m), game.init(players, save.options)),
