@@ -1,0 +1,105 @@
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import type { AnyGame, Edge, Result } from '../core/types';
+import { deleteSave, putSave, type HistoryEntry, type SavedGame } from '../core/storage';
+import { Table } from './Table';
+import { PlayerStrip } from './PlayerStrip';
+import { Menu } from './Menu';
+
+interface Props {
+  game: AnyGame;
+  save: SavedGame;
+  onHome: () => void;
+  onRematch: () => void;
+}
+
+/**
+ * Runs any GameModule: replays history into state, persists after every move,
+ * and owns take-back, the per-seat menu and end-of-game controls.
+ */
+export function GameHost({ game, save, onHome, onRematch }: Props) {
+  const { players } = save;
+  const [history, setHistory] = useState<HistoryEntry[]>(save.history);
+  const [menuEdge, setMenuEdge] = useState<Edge | null>(null);
+
+  const state = useMemo(
+    () => history.reduce((s, h) => game.applyMove(s, h.m), game.init(players, save.options)),
+    [history],
+  );
+  const result = game.result(state);
+  const current = game.currentPlayer(state);
+  const legalMoves = useMemo(() => (result ? [] : game.legalMoves(state)), [state]);
+  const scores = game.scores?.(state);
+
+  useEffect(() => {
+    if (result || history.length === 0) deleteSave(save.id);
+    else putSave({ ...save, history, updatedAt: Date.now() });
+  }, [history]);
+
+  const onMove = (m: unknown) => {
+    if (result) return;
+    const key = JSON.stringify(m);
+    if (!legalMoves.some((l) => JSON.stringify(l) === key)) return;
+    setHistory([...history, { p: current, m }]);
+  };
+
+  // Take-back: the last mover may undo their whole turn (all trailing moves by them)
+  // until another player moves. Not available once the game has ended.
+  const lastMover = history.length ? history[history.length - 1].p : null;
+  const takeBack = () => {
+    let i = history.length;
+    while (i > 0 && history[i - 1].p === lastMover) i--;
+    setHistory(history.slice(0, i));
+  };
+
+  const seats = Object.fromEntries(
+    players.map((p, i) => [
+      p.edge,
+      <PlayerStrip player={p} active={!result && i === current} score={scores?.[i]} status={result ? resultLabel(result, i) : undefined}>
+        {result ? (
+          <>
+            <button class="btn btn--sm btn--primary" onClick={onRematch}>Rematch</button>
+            <button class="btn btn--sm" onClick={onHome}>Home</button>
+          </>
+        ) : (
+          <>
+            {lastMover === i && <button class="btn btn--sm" onClick={takeBack}>Take back</button>}
+            <button class="btn btn--sm btn--icon" aria-label="Menu" onClick={() => setMenuEdge(p.edge)}>
+              <MenuIcon />
+            </button>
+          </>
+        )}
+      </PlayerStrip>,
+    ]),
+  );
+
+  const Board = game.Board;
+  return (
+    <>
+      <Table seats={seats} active={result ? undefined : { edge: players[current].edge, color: players[current].color }}>
+        <Board state={state} players={players} current={current} legalMoves={legalMoves} onMove={onMove} />
+      </Table>
+      {menuEdge && (
+        <Menu
+          edge={menuEdge}
+          onClose={() => setMenuEdge(null)}
+          onRestart={() => { setHistory([]); setMenuEdge(null); }}
+          onHome={onHome}
+        />
+      )}
+    </>
+  );
+}
+
+function resultLabel(result: Result, player: number): string {
+  if (result.kind === 'draw') return 'Draw';
+  if (!result.winners.includes(player)) return '';
+  return result.winners.length > 1 ? 'Tie!' : 'Winner!';
+}
+
+function MenuIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+  );
+}
