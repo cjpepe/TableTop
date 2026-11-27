@@ -106,6 +106,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .last-move { fill: rgba(255, 255, 255, 0.07); }
 .win-line { opacity: 0.9; }
 
+/* Dots and boxes: ghost line previews the line under your finger. */
+.dots-hit { cursor: pointer; }
+.dots-ghost { opacity: 0; pointer-events: none; transition: opacity 80ms; }
+.dots-hit:active .dots-ghost { opacity: 0.45; }
+@media (hover: hover) { .dots-hit:hover .dots-ghost { opacity: 0.25; } }
+.dots-last { filter: drop-shadow(0 0 1.2px currentColor); }
+
 /* Bar hugging the board edge nearest the active player. */
 .turn-bar {
   position: absolute;

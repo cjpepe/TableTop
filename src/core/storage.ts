@@ -16,6 +16,8 @@ export interface SavedGame {
   options: unknown;
   players: Player[];
   history: HistoryEntry[];
+  /** History entries before this index can't be taken back (they belong to earlier turns). */
+  lock?: number;
   createdAt: number;
   updatedAt: number;
 }

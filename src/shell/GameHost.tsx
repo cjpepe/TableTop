@@ -19,6 +19,7 @@ interface Props {
 export function GameHost({ game, save, onHome, onRematch }: Props) {
   const { players } = save;
   const [history, setHistory] = useState<HistoryEntry[]>(save.history);
+  const [lock, setLock] = useState(() => save.lock ?? turnStart(save.history));
   const [menuEdge, setMenuEdge] = useState<Edge | null>(null);
 
   const state = useMemo(
@@ -32,24 +33,22 @@ export function GameHost({ game, save, onHome, onRematch }: Props) {
 
   useEffect(() => {
     if (result || history.length === 0) deleteSave(save.id);
-    else putSave({ ...save, history, updatedAt: Date.now() });
+    else putSave({ ...save, history, lock, updatedAt: Date.now() });
   }, [history]);
 
   const onMove = (m: unknown) => {
     if (result) return;
     const key = JSON.stringify(m);
     if (!legalMoves.some((l) => JSON.stringify(l) === key)) return;
+    // A move by a different player than the last one starts a new turn and locks everything before it.
+    if (history.length && history[history.length - 1].p !== current) setLock(history.length);
     setHistory([...history, { p: current, m }]);
   };
 
-  // Take-back: the last mover may undo their whole turn (all trailing moves by them)
-  // until another player moves. Not available once the game has ended.
-  const lastMover = history.length ? history[history.length - 1].p : null;
-  const takeBack = () => {
-    let i = history.length;
-    while (i > 0 && history[i - 1].p === lastMover) i--;
-    setHistory(history.slice(0, i));
-  };
+  // Take-back: the last mover may undo their moves one at a time, but only moves from the
+  // current turn (since `lock`). Not available once the game has ended.
+  const lastMover = history.length > lock ? history[history.length - 1].p : null;
+  const takeBack = () => setHistory(history.slice(0, -1));
 
   const seats = Object.fromEntries(
     players.map((p, i) => [
@@ -82,12 +81,19 @@ export function GameHost({ game, save, onHome, onRematch }: Props) {
         <Menu
           edge={menuEdge}
           onClose={() => setMenuEdge(null)}
-          onRestart={() => { setHistory([]); setMenuEdge(null); }}
+          onRestart={() => { setHistory([]); setLock(0); setMenuEdge(null); }}
           onHome={onHome}
         />
       )}
     </>
   );
+}
+
+/** Index where the trailing run of moves by the last mover begins. */
+function turnStart(history: HistoryEntry[]): number {
+  let i = history.length;
+  while (i > 0 && history[i - 1].p === history[history.length - 1].p) i--;
+  return i;
 }
 
 function resultLabel(result: Result, player: number): string {

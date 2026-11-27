@@ -85,7 +85,7 @@ Rotation per edge: S=0°, W=90°, N=180°, E=270°.
   - Drag: highlight the target cell under the piece; render the dragged piece offset above the finger so it isn't occluded.
   - Only one active pointer at a time; ignore extra touches during a drag (shared screen = multiple hands).
 - Instant-commit allowed only where a move is a single unambiguous tap (tic-tac-toe cell, dots line).
-- **Take-back**: a player may undo their own last move until the next player acts. Button lives on the mover's strip and disappears once the next move is made. No deeper rewind. (Dots and boxes: take-back covers the whole bonus-turn chain only until the turn passes.)
+- **Take-back**: a player may undo their own last move until the next player acts. Button lives on the mover's strip and disappears once the next move is made. No deeper rewind. Each take-back undoes one move; when a turn has several moves (dots and boxes bonus lines), repeated taps step back through them one at a time, but never past the start of that turn.
 - Large touch targets (≥ 48dp), high-contrast palette, color + shape for player identity (colorblind-safe).
 - Sound off by default.
 
