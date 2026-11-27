@@ -40,6 +40,14 @@ export interface GameModule<S, M, O> {
   seatConstraint?: 'opposite';
   defaultOptions: O;
   optionFields?: OptionField[];
+  /** Called once when a game (or rematch) is created, e.g. to pick a random seed. init() must stay deterministic. */
+  prepareOptions?(options: O): O;
+  /** Extra content on the setup screen (e.g. a leaderboard for the chosen options). */
+  SetupExtra?: ComponentType<{ options: O }>;
+  /** Validates free-form moves (e.g. a timed result) instead of matching against legalMoves(). */
+  acceptsMove?(state: S, move: M): boolean;
+  /** Disable take-back (e.g. timed runs). */
+  noTakeBack?: boolean;
   init(players: Player[], options: O): S;
   currentPlayer(state: S): number;
   legalMoves(state: S): M[];

@@ -98,6 +98,18 @@ Rotation per edge: S=0°, W=90°, N=180°, E=270°.
 | Checkers | 2 | opposite | American rules; forced capture toggle; multi-jump continues same turn (each hop is its own move, so take-back steps back per hop); crowning ends the turn; 40-move no-progress draw; board rotates so each player's home row faces them; tap or drag |
 | Reversi | 2 | any | Standard 8×8; auto-pass when no legal move (skipped player's strip says so); show legal-move hints |
 
+## Maze race
+Timed, take-turns game (1–4 players), not move-by-move.
+- Everyone in a round runs the **same** random maze (seeded at setup; rematch = new maze). Each runner sees it rotated to face their seat and mirrored for every other runner, so watching an earlier run doesn't give away the route.
+- Recursive-backtracker generation (long winding corridors). Start in one corner, gold goal in the opposite corner.
+- Sizes: Easy 8×8, Medium 12×12, Hard 16×16, Expert 20×20. Optional **fog**: only cells near the marker are visible.
+- Flow per runner: "Name's run" panel facing them hides the maze → tap Start (clock starts, maze appears) → drag the marker to the goal. "Give up" (tap twice) records no time.
+- Input: grab near the marker and drag; the marker keeps the grab offset so the finger needn't cover it. Fast drags move up to 4 cells per pointer event, following open corridors around corners.
+- Scoring: fastest time wins the round. **All-time top 10** per size + fog setting, by player name, stored on the device; shown on the setup screen and at the end of the round (this round's entries highlighted). Strips show each player's time and any record rank.
+- No take-back. Leaving mid-run discards the in-progress run (finished runs are saved).
+
+Engine hooks added for it (optional on `GameModule`): `prepareOptions` (random seed), `SetupExtra` (leaderboard on setup), `acceptsMove` (free-form timed results), `noTakeBack`.
+
 ## Screens
 1. **Home**: game grid + "Resume" list (saved games with players & last-played time).
 2. **Setup**: pick player count, names/colors (remembered from last time), tap an edge to seat each player, game options.

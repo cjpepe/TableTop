@@ -49,7 +49,8 @@ export function App() {
       // Rematch: same players and options; rotate order so a different player starts.
       const rematch = () => {
         const players = [...save.players.slice(1), save.players[0]];
-        setRoute({ screen: 'play', game, save: newSave(game.id, save.options, players) });
+        const options = game.prepareOptions ? game.prepareOptions(save.options) : save.options;
+        setRoute({ screen: 'play', game, save: newSave(game.id, options, players) });
       };
       return <GameHost key={save.id} game={game} save={save} onHome={home} onRematch={rematch} />;
     }

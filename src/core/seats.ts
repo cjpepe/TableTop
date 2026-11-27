@@ -12,6 +12,7 @@ export const OPPOSITE: Record<Edge, Edge> = { S: 'N', N: 'S', E: 'W', W: 'E' };
 
 /** Default seats by player count. */
 export const DEFAULT_EDGES: Record<number, Edge[]> = {
+  1: ['S'],
   2: ['S', 'N'],
   3: ['S', 'W', 'N'],
   4: ['S', 'W', 'N', 'E'],

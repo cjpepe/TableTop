@@ -44,7 +44,8 @@ export function Setup({ game, onStart, onBack }: Props) {
     // Turn order goes clockwise around the table, starting with Player 1.
     const startIdx = CLOCKWISE.indexOf(players[0].edge);
     const pos = (p: Player) => (CLOCKWISE.indexOf(p.edge) - startIdx + 4) % 4;
-    onStart(players.sort((a, b) => pos(a) - pos(b)), options);
+    const prepared = game.prepareOptions ? game.prepareOptions(options) : options;
+    onStart(players.sort((a, b) => pos(a) - pos(b)), prepared);
   };
 
   return (
@@ -88,7 +89,7 @@ export function Setup({ game, onStart, onBack }: Props) {
             </div>
           </div>
         ))}
-        <p class="hint">Seats are as you hold the phone now. {count > 1 && 'Player 1 goes first; turns go clockwise.'}</p>
+        <p class="hint">Seats are as you hold the phone now. {count > 1 ? 'Player 1 goes first; turns go clockwise.' : ''}</p>
         {seatError && <p class="error">{seatError}</p>}
       </section>
 
@@ -106,6 +107,8 @@ export function Setup({ game, onStart, onBack }: Props) {
       ))}
 
       <button class="btn btn--primary btn--lg" disabled={!!seatError} onClick={start}>Start</button>
+
+      {game.SetupExtra && <game.SetupExtra options={options} />}
     </div>
   );
 }
