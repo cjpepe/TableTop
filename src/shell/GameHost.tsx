@@ -53,7 +53,7 @@ export function GameHost({ game, save, onHome, onRematch }: Props) {
   const seats = Object.fromEntries(
     players.map((p, i) => [
       p.edge,
-      <PlayerStrip player={p} active={!result && i === current} score={scores?.[i]} status={result ? resultLabel(result, i) : undefined}>
+      <PlayerStrip player={p} active={!result && i === current} score={scores?.[i]} status={result ? resultLabel(result, i) : game.playerStatus?.(state, i)}>
         {result ? (
           <>
             <button class="btn btn--sm btn--primary" onClick={onRematch}>Rematch</button>

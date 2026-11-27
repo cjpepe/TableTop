@@ -113,6 +113,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (hover: hover) { .dots-hit:hover .dots-ghost { opacity: 0.25; } }
 .dots-last { filter: drop-shadow(0 0 1.2px currentColor); }
 
+/* Reversi */
+.reversi-felt { fill: #1f4a3a; }
+.reversi-hit { cursor: pointer; }
+.reversi-hint { opacity: 0.55; pointer-events: none; }
+.reversi-hit:active .reversi-hint { opacity: 1; }
+.reversi-pop { transform-box: fill-box; transform-origin: center; animation: pop 260ms ease-out; }
+@keyframes pop { from { transform: scale(0.6); } to { transform: scale(1); } }
+
+/* Checkers */
+.checkers { touch-action: none; }
+.ck-dark { fill: #4a5068; }
+.ck-light { fill: #c9c1b0; }
+.ck-last { fill: #ffd76a; opacity: 0.22; }
+.ck-ring { stroke-width: 0.8; }
+.ck-ring--selected { stroke: var(--line); stroke-width: 1.2; }
+.ck-ring--movable { stroke: var(--line); opacity: 0.45; }
+.ck-lifted { filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.6)); pointer-events: none; }
+
 /* Bar hugging the board edge nearest the active player. */
 .turn-bar {
   position: absolute;

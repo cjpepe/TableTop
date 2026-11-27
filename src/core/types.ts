@@ -28,7 +28,7 @@ export interface BoardProps<S, M> {
 export interface OptionField {
   key: string;
   label: string;
-  choices: { value: string | number; label: string }[];
+  choices: { value: string | number | boolean; label: string }[];
 }
 
 export interface GameModule<S, M, O> {
@@ -46,6 +46,8 @@ export interface GameModule<S, M, O> {
   applyMove(state: S, move: M): S;
   result(state: S): Result | null;
   scores?(state: S): number[];
+  /** Optional per-player strip message (e.g. "skipped"); overrides "Your turn". */
+  playerStatus?(state: S, player: number): string | undefined;
   Board: ComponentType<BoardProps<S, M>>;
 }
 

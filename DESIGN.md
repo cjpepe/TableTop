@@ -94,8 +94,8 @@ Rotation per edge: S=0°, W=90°, N=180°, E=270°.
 |---|---|---|---|
 | Tic-tac-toe | 2 | any | Variants: classic 3×3, 4×4 (4-in-a-row), Ultimate |
 | Dots and boxes | 2–4 | any | Grid sizes 3×3 to 6×6 boxes; tap between two dots draws a line; extra turn on box completion |
-| Checkers | 2 | opposite | American rules; forced capture toggle; multi-jump continues same turn |
-| Reversi | 2 | any | Standard 8×8; auto-pass when no legal move; show legal-move hints |
+| Checkers | 2 | opposite | American rules; forced capture toggle; multi-jump continues same turn (each hop is its own move, so take-back steps back per hop); crowning ends the turn; 40-move no-progress draw; board rotates so each player's home row faces them; tap or drag |
+| Reversi | 2 | any | Standard 8×8; auto-pass when no legal move (skipped player's strip says so); show legal-move hints |
 
 ## Screens
 1. **Home**: game grid + "Resume" list (saved games with players & last-played time).
