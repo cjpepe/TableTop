@@ -2,14 +2,15 @@ import { useState } from 'preact/hooks';
 import type { AnyGame } from '../core/types';
 import { deleteSave, listSaves, type SavedGame } from '../core/storage';
 import { GAMES, getGame } from '../games';
-import { PlayerMark } from './PlayerMark';
+import { PlayerBadge } from './PlayerMark';
 
 interface Props {
   onPick: (game: AnyGame) => void;
   onResume: (save: SavedGame) => void;
+  onProfiles: () => void;
 }
 
-export function Home({ onPick, onResume }: Props) {
+export function Home({ onPick, onResume, onProfiles }: Props) {
   const [saves, setSaves] = useState(() => listSaves().filter((s) => getGame(s.gameId)));
 
   const remove = (id: string) => {
@@ -21,6 +22,8 @@ export function Home({ onPick, onResume }: Props) {
     <div class="screen">
       <header class="screen__header">
         <h1>TableTop</h1>
+        <span class="strip__spacer" />
+        <button class="btn btn--sm" onClick={onProfiles}>Players</button>
       </header>
 
       {saves.length > 0 && (
@@ -32,7 +35,7 @@ export function Home({ onPick, onResume }: Props) {
                 <strong>{getGame(s.gameId)!.name}</strong>
                 <span class="save-row__players">
                   {s.players.map((p) => (
-                    <span><PlayerMark shape={p.shape} color={p.color} /> {p.name}</span>
+                    <span><PlayerBadge player={p} /> {p.name}</span>
                   ))}
                 </span>
                 <span class="hint">{timeAgo(s.updatedAt)}</span>

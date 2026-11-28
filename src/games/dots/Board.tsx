@@ -1,5 +1,5 @@
 import type { BoardProps } from '../../core/types';
-import { PlacedMark } from '../../shell/PlayerMark';
+import { PlayerGlyph } from '../../shell/PlayerMark';
 import { lineDots, type DotsState } from './rules';
 
 type Props = BoardProps<DotsState, number>;
@@ -28,7 +28,7 @@ export function DotsBoard({ state, players, current, legalMoves, onMove }: Props
         return (
           <>
             <rect x={x} y={y} width={sp} height={sp} fill={p.color} opacity="0.22" />
-            <PlacedMark shape={p.shape} color={p.color} cx={x + sp / 2} cy={y + sp / 2} size={sp * 0.45} />
+            <PlayerGlyph player={p} cx={x + sp / 2} cy={y + sp / 2} size={sp * 0.5} />
           </>
         );
       })}

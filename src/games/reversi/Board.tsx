@@ -1,5 +1,5 @@
 import type { BoardProps } from '../../core/types';
-import { PlacedMark } from '../../shell/PlayerMark';
+import { PieceStamp } from '../../shell/PlayerMark';
 import type { ReversiState } from './rules';
 
 type Props = BoardProps<ReversiState, number>;
@@ -34,7 +34,7 @@ export function ReversiBoard({ state, players, current, legalMoves, onMove }: Pr
           <g class={flipped.has(i) || i === state.last ? 'reversi-pop' : undefined}>
             <circle cx={cx} cy={cy} r={sq * 0.4} fill={p.color} />
             {/* Dark inner mark keeps sides distinguishable without color. */}
-            <PlacedMark shape={p.shape} color="rgba(0,0,0,0.45)" cx={cx} cy={cy} size={sq * 0.42} />
+            <PieceStamp player={p} cx={cx} cy={cy} size={sq * 0.48} />
             {i === state.last && <circle cx={cx} cy={cy} r={sq * 0.46} fill="none" stroke="var(--line)" stroke-width="0.5" />}
           </g>
         );

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { BoardProps, Player } from '../../core/types';
 import { EDGE_ROTATION } from '../../core/seats';
+import { PieceStamp } from '../../shell/PlayerMark';
 import { BAR, OFF, toAbs, type BgMove, type BgState, type Side } from './rules';
 
 type Props = BoardProps<BgState, BgMove>;
@@ -131,7 +132,9 @@ function Checker({ player, cx, cy, ring }: { player: Player; cx: number; cy: num
     <g pointer-events="none">
       {ring && <circle cx={cx} cy={cy} r={R + 0.8} fill="none" stroke="var(--line)" stroke-width={ring === 'sel' ? 0.8 : 0.4} opacity={ring === 'sel' ? 1 : 0.6} />}
       <circle cx={cx} cy={cy} r={R} fill={player.color} stroke="rgba(0,0,0,0.45)" stroke-width="0.4" />
-      <circle cx={cx} cy={cy} r={R * 0.55} fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="0.4" />
+      {player.icon
+        ? <PieceStamp player={player} cx={cx} cy={cy} size={R * 1.3} />
+        : <circle cx={cx} cy={cy} r={R * 0.55} fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="0.4" />}
     </g>
   );
 }

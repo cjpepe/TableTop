@@ -1,6 +1,6 @@
 import type { BoardProps, Player } from '../../core/types';
 import { EDGE_ROTATION } from '../../core/seats';
-import { PlacedMark } from '../../shell/PlayerMark';
+import { PieceStamp } from '../../shell/PlayerMark';
 import { HOME, PIECES, isShared, rollValue, type Side, type UrMove, type UrState } from './rules';
 
 type Props = BoardProps<UrState, UrMove>;
@@ -130,7 +130,7 @@ function Piece({ player, x, y, r, movable, onClick }: {
     <g onClick={onClick} class={onClick ? 'ur-tap' : undefined}>
       {movable && <circle cx={x} cy={y} r={r + 1.1} fill="none" stroke="var(--line)" stroke-width="0.6" class="ur-movable" />}
       <circle cx={x} cy={y} r={r} fill={player.color} stroke="rgba(0,0,0,0.4)" stroke-width="0.4" />
-      <PlacedMark shape={player.shape} color="rgba(0,0,0,0.45)" cx={x} cy={y} size={r * 1.1} />
+      <PieceStamp player={player} cx={x} cy={y} size={r * 1.1} />
     </g>
   );
 }

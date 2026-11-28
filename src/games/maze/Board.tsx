@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { BoardProps } from '../../core/types';
 import { EDGE_ROTATION } from '../../core/seats';
-import { PlacedMark } from '../../shell/PlayerMark';
+import { PlayerGlyph } from '../../shell/PlayerMark';
 import {
   exitCell, formatTime, isOver, OPEN_N, OPEN_W, pathWithin, startCell,
   type MazeState, type RunResult,
@@ -160,7 +160,7 @@ export function MazeBoard({ state, players, onMove }: Props) {
                 {!over && (
                   <g class="maze-marker">
                     <circle cx={marker.x} cy={marker.y} r={cell * 0.46} fill={runner.color} opacity="0.3" />
-                    <PlacedMark shape={runner.shape} color={runner.color} cx={marker.x} cy={marker.y} size={cell * 0.8} />
+                    <PlayerGlyph player={runner} cx={marker.x} cy={marker.y} size={cell * 0.85} />
                   </g>
                 )}
               </>

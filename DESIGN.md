@@ -156,7 +156,12 @@ Every game module has a required `tutorial` (short, kid-friendly steps: goal, a 
 
 **Back button in a game** opens the menu facing the current player; back again closes the menu (or tutorial). It never leaves the game.
 
+## Player profiles
+Saved on the device: name, emoji icon (curated set of 40), favorite color (8-color palette). Managed from **Players** on the home screen (add / edit / delete with two-tap confirm). In setup, a chip row lists profiles: tap to seat them in the first open row (adding a seat if allowed), tap again to remove; guests can still type a name. Last setup's rows are remembered.
+- **Colors**: profiles claim their favorite first (seat order breaks ties); anyone clashing gets the next free palette color.
+- **Icons in-game**: strips and resume list everywhere; the icon *is* the mark in tic-tac-toe, dots-and-boxes boxes, Memory pair badges and the maze marker; it's stamped on pieces in Reversi, Checkers, Morris, Ur, Backgammon and Fox and Geese. Guests keep the shape marks.
+- Saved games keep a copy of each player, so editing a profile doesn't change games in progress.
+
 ## Open / Later
-- **Saved player profiles**: save named profiles (e.g. Mom, Dad, Kid A, Kid B) and quick-select them in setup instead of typing names. Each profile has a custom icon used in-game where it makes sense (tic-tac-toe marks, maze marker, etc.).
 - Trivia (bundled offline bank) — v2.
 - Simple AI opponent for odd player counts.

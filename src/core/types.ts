@@ -7,8 +7,12 @@ export type Shape = 'circle' | 'cross' | 'square' | 'triangle';
 export interface Player {
   name: string;
   color: string;
+  /** Fallback mark for guests (and when no icon is set). */
   shape: Shape;
   edge: Edge;
+  /** Emoji from the player's saved profile; replaces the shape where a game shows marks. */
+  icon?: string;
+  profileId?: string;
 }
 
 export type Result =

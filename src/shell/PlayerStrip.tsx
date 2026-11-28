@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import type { Player } from '../core/types';
-import { PlayerMark } from './PlayerMark';
+import { PlayerBadge } from './PlayerMark';
 
 interface Props {
   player: Player;
@@ -16,7 +16,7 @@ export function PlayerStrip({ player, active, score, status, children }: Props) 
   const label = status ?? (active ? 'Your turn' : undefined);
   return (
     <div class={`strip ${active ? 'strip--active' : ''}`} style={{ '--player-color': player.color }}>
-      <PlayerMark shape={player.shape} color={player.color} size="1.4em" />
+      <PlayerBadge player={player} size="1.4em" />
       <span class="strip__name">{player.name}</span>
       {score !== undefined && <span class="strip__score">{score}</span>}
       <span class="strip__spacer" />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { BoardProps } from '../../core/types';
-import { PlacedMark } from '../../shell/PlayerMark';
+import { PieceStamp } from '../../shell/PlayerMark';
 import { MILLS, POINTS, type MorrisMove, type MorrisState } from './rules';
 
 type Props = BoardProps<MorrisState, MorrisMove>;
@@ -54,7 +54,7 @@ export function MorrisBoard({ state, players, current, legalMoves, onMove }: Pro
                 {i === selected && <circle cx={x} cy={y} r="6.2" fill="none" stroke="var(--line)" stroke-width="0.8" />}
                 {i === lastTo && <circle cx={x} cy={y} r="6.2" fill="none" stroke="var(--line)" stroke-width="0.4" stroke-dasharray="1 1" />}
                 <circle cx={x} cy={y} r="5" fill={players[v].color} stroke="rgba(0,0,0,0.4)" stroke-width="0.5" />
-                <PlacedMark shape={players[v].shape} color="rgba(0,0,0,0.45)" cx={x} cy={y} size={5.5} />
+                <PieceStamp player={players[v]} cx={x} cy={y} size={5.5} />
                 {movable.has(i) && selected === null && <circle cx={x} cy={y} r="5.9" fill="none" stroke="var(--line)" stroke-width="0.4" opacity="0.5" />}
                 {removable.has(i) && <circle cx={x} cy={y} r="6.4" fill="none" stroke="var(--danger)" stroke-width="0.9" class="mr-remove" />}
               </>

@@ -1,5 +1,5 @@
 import type { BoardProps, Player } from '../../core/types';
-import { PlacedMark } from '../../shell/PlayerMark';
+import { PlayerGlyph } from '../../shell/PlayerMark';
 import type { TttState } from './rules';
 
 type Props = BoardProps<TttState, number>;
@@ -14,7 +14,7 @@ export function TttBoard(props: Props) {
 }
 
 function Mark({ player, cx, cy, size, opacity }: { player: Player; cx: number; cy: number; size: number; opacity?: number }) {
-  return <PlacedMark shape={player.shape} color={player.color} cx={cx} cy={cy} size={size} opacity={opacity} />;
+  return <PlayerGlyph player={player} cx={cx} cy={cy} size={size} opacity={opacity} />;
 }
 
 function Simple({ state, players, legalMoves, onMove }: Props) {

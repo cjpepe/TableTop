@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { BoardProps } from '../../core/types';
 import { EDGE_ROTATION } from '../../core/seats';
-import { PlacedMark } from '../../shell/PlayerMark';
+import { PieceStamp } from '../../shell/PlayerMark';
 import { isDark, N, type CheckersMove, type CheckersState, type Piece } from './rules';
 
 type Props = BoardProps<CheckersState, CheckersMove>;
@@ -160,7 +160,7 @@ function PieceView({ piece, players, cx, cy, opacity, ring, lifted }: {
       {ring && <circle cx={cx} cy={cy} r={r + 1.1} fill="none" class={`ck-ring ck-ring--${ring}`} />}
       <circle cx={cx} cy={cy} r={r} fill={p.color} stroke="rgba(0,0,0,0.4)" stroke-width="0.6" />
       {piece.k && <circle cx={cx} cy={cy} r={r * 0.78} fill="none" stroke="#ffd76a" stroke-width="1.1" />}
-      <PlacedMark shape={p.shape} color={piece.k ? '#ffd76a' : 'rgba(0,0,0,0.4)'} cx={cx} cy={cy} size={r * 0.95} />
+      <PieceStamp player={p} color={piece.k ? '#ffd76a' : 'rgba(0,0,0,0.4)'} cx={cx} cy={cy} size={r * 0.95} />
     </g>
   );
 }

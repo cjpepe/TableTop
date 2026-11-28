@@ -1,6 +1,6 @@
 import type { BoardProps } from '../../core/types';
 import { EDGE_ROTATION } from '../../core/seats';
-import { PlayerMark } from '../../shell/PlayerMark';
+import { PlayerGlyph } from '../../shell/PlayerMark';
 import { CONTINUE, SYMBOLS, type MemoryState } from './rules';
 
 type Props = BoardProps<MemoryState, number>;
@@ -42,7 +42,9 @@ export function MemoryBoard({ state, players, current, legalMoves, onMove }: Pro
                 <span class="mem-card__symbol">{SYMBOLS[sym]}</span>
                 {owner !== null && (
                   <span class="mem-card__owner">
-                    <PlayerMark shape={players[owner].shape} color={players[owner].color} size="100%" />
+                    <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">
+                      <PlayerGlyph player={players[owner]} cx={12} cy={12} size={22} />
+                    </svg>
                   </span>
                 )}
               </span>

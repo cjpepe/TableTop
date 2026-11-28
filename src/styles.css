@@ -455,6 +455,66 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 18px;
 }
 
+/* ---------- Profiles ---------- */
+
+.emoji-badge { display: inline-block; line-height: 1; font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; }
+.glyph { font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; pointer-events: none; }
+
+.profile-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+.profile-card, .profile-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 12px;
+  border-radius: 16px;
+  border: 2px solid var(--player-color, var(--border));
+  background: color-mix(in srgb, var(--player-color, transparent) 14%, var(--surface));
+}
+.profile-card--add { border-style: dashed; color: var(--muted); }
+.profile-card__icon { font-size: 44px; line-height: 1; }
+.profile-card__name { font-weight: 700; font-size: 18px; }
+.profile-preview { max-width: 200px; margin: 8px auto 0; }
+
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; }
+.icon-grid__item {
+  font-size: 28px;
+  min-height: 52px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: var(--surface);
+}
+.icon-grid__item.on { border-color: var(--accent); background: var(--surface-2); }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatch { width: 48px; height: 48px; border-radius: 50%; border: 3px solid transparent; }
+.swatch.on { border-color: var(--text); box-shadow: 0 0 0 3px var(--bg) inset; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-weight: 600;
+}
+.chip.on { border-color: var(--player-color); background: color-mix(in srgb, var(--player-color) 20%, var(--surface)); }
+.chip__seat {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  background: var(--player-color);
+  color: #0b1220;
+  font-size: 0.8em;
+}
+.player-row__badge { display: inline-grid; place-items: center; width: 2.2em; }
+.player-row__name { flex: 1; min-width: 140px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; min-height: 44px; }
+
 /* ---------- Tutorial ---------- */
 
 .tutorial {

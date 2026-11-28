@@ -5,10 +5,12 @@ import { enterFullscreen } from './core/device';
 import { getGame } from './games';
 import { Home } from './shell/Home';
 import { Setup } from './shell/Setup';
+import { Profiles } from './shell/Profiles';
 import { BACK_EVENT, GameHost } from './shell/GameHost';
 
 type Route =
   | { screen: 'home' }
+  | { screen: 'profiles' }
   | { screen: 'setup'; game: AnyGame }
   | { screen: 'play'; game: AnyGame; save: SavedGame; showTutorial?: boolean };
 
@@ -25,6 +27,7 @@ export function App() {
       return (
         <Home
           onPick={(game) => setRoute({ screen: 'setup', game })}
+          onProfiles={() => setRoute({ screen: 'profiles' })}
           onResume={(save) => {
             const game = getGame(save.gameId);
             if (!game) return;
@@ -33,6 +36,8 @@ export function App() {
           }}
         />
       );
+    case 'profiles':
+      return <Profiles onBack={home} />;
     case 'setup':
       return (
         <Setup

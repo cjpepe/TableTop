@@ -74,10 +74,17 @@ export function markPlayed(gameId: string) {
   if (!played.includes(gameId)) write(PLAYED_KEY, [...played, gameId]);
 }
 
-export function loadRoster(): string[] {
-  return read<string[]>(ROSTER_KEY, []);
+/** Who sat in each setup row last time: a saved profile, or a guest name. */
+export interface SeatChoice {
+  name: string;
+  profileId?: string;
 }
 
-export function saveRoster(names: string[]) {
-  write(ROSTER_KEY, names);
+export function loadRoster(): SeatChoice[] {
+  // Older versions stored plain names.
+  return read<(string | SeatChoice)[]>(ROSTER_KEY, []).map((r) => (typeof r === 'string' ? { name: r } : r));
+}
+
+export function saveRoster(rows: SeatChoice[]) {
+  write(ROSTER_KEY, rows);
 }

@@ -1,8 +1,9 @@
 import { useState } from 'preact/hooks';
 import type { AnyGame, Edge, Player } from '../core/types';
 import { CLOCKWISE, DEFAULT_EDGES, EDGE_LABEL, OPPOSITE, PLAYER_STYLES } from '../core/seats';
-import { hasPlayed, loadRoster, saveRoster } from '../core/storage';
-import { PlayerMark } from './PlayerMark';
+import { hasPlayed, loadRoster, saveRoster, type SeatChoice } from '../core/storage';
+import { listProfiles, resolveColors } from '../core/profiles';
+import { PlayerBadge } from './PlayerMark';
 
 interface Props {
   game: AnyGame;
@@ -11,9 +12,17 @@ interface Props {
 }
 
 export function Setup({ game, onStart, onBack }: Props) {
-  const roster = loadRoster();
+  const [profiles] = useState(listProfiles);
+  const profileById = (id?: string) => (id ? profiles.find((p) => p.id === id) : undefined);
   const [count, setCount] = useState(game.minPlayers);
-  const [names, setNames] = useState(() => Array.from({ length: 4 }, (_, i) => roster[i] ?? ''));
+  const [rows, setRows] = useState<SeatChoice[]>(() => {
+    const roster = loadRoster();
+    // Drop references to profiles that have since been deleted.
+    return Array.from({ length: 4 }, (_, i) => {
+      const r = roster[i] ?? { name: '' };
+      return r.profileId && !profileById(r.profileId) ? { name: '' } : r;
+    });
+  });
   const [edges, setEdges] = useState<Edge[]>(DEFAULT_EDGES[game.minPlayers]);
   const [options, setOptions] = useState<Record<string, unknown>>({ ...game.defaultOptions });
   // Tutorial defaults on the first time a game is played on this device.
@@ -39,10 +48,40 @@ export function Setup({ game, onStart, onBack }: Props) {
     setEdges(next);
   };
 
+  const setRow = (i: number, row: SeatChoice) => setRows(rows.map((r, k) => (k === i ? row : r)));
+
+  // Quick pick: tap a profile to seat them in the first open row (adding a seat if allowed);
+  // tap again to remove them.
+  const pickProfile = (id: string) => {
+    const seated = rows.slice(0, count).findIndex((r) => r.profileId === id);
+    if (seated >= 0) return setRow(seated, { name: '' });
+    const profile = profileById(id)!;
+    let open = rows.slice(0, count).findIndex((r) => !r.profileId && !r.name.trim());
+    if (open < 0 && count < game.maxPlayers) {
+      open = count;
+      chooseCount(count + 1);
+    }
+    if (open < 0) return;
+    // A profile can only sit in one row.
+    setRows(rows.map((r, k) => (k === open ? { name: profile.name, profileId: id } : r.profileId === id ? { name: '' } : r)));
+  };
+
+  // What each row will look like in the game (colors resolved so nobody shares one).
+  const seatedRows = rows.slice(0, count).map((r, i) => {
+    const profile = profileById(r.profileId);
+    return {
+      name: profile?.name ?? (r.name.trim() || `Player ${i + 1}`),
+      icon: profile?.icon,
+      profileId: profile?.id,
+      color: profile?.color ?? PLAYER_STYLES[i].color,
+      shape: PLAYER_STYLES[i].shape,
+    };
+  });
+  const colors = resolveColors(seatedRows.map((r) => r.color), seatedRows.map((r) => !!r.profileId));
+
   const start = () => {
-    const finalNames = names.slice(0, count).map((n, i) => n.trim() || `Player ${i + 1}`);
-    saveRoster(names.map((n) => n.trim()));
-    const players: Player[] = finalNames.map((name, i) => ({ name, edge: edges[i], ...PLAYER_STYLES[i] }));
+    saveRoster(rows.map((r) => ({ ...r, name: r.name.trim() })));
+    const players: Player[] = seatedRows.map((r, i) => ({ ...r, color: colors[i], edge: edges[i] }));
     // Turn order goes clockwise around the table, starting with Player 1.
     const startIdx = CLOCKWISE.indexOf(players[0].edge);
     const pos = (p: Player) => (CLOCKWISE.indexOf(p.edge) - startIdx + 4) % 4;
@@ -70,20 +109,40 @@ export function Setup({ game, onStart, onBack }: Props) {
 
       <section>
         <h2>Who's playing &amp; where they sit</h2>
-        {Array.from({ length: count }, (_, i) => (
+        {profiles.length > 0 ? (
+          <div class="chips">
+            {profiles.map((p) => {
+              const seat = rows.slice(0, count).findIndex((r) => r.profileId === p.id);
+              return (
+                <button class={`chip ${seat >= 0 ? 'on' : ''}`} style={{ '--player-color': p.color }} onClick={() => pickProfile(p.id)}>
+                  <span class="emoji-badge">{p.icon}</span> {p.name}
+                  {seat >= 0 && <span class="chip__seat">{seat + 1}</span>}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <p class="hint">Tip: save your family under <strong>Players</strong> on the home screen to pick them here with one tap.</p>
+        )}
+        {seatedRows.map((r, i) => (
           <div class="player-row">
-            <PlayerMark shape={PLAYER_STYLES[i].shape} color={PLAYER_STYLES[i].color} size="1.6em" />
-            <input
-              class="input"
-              value={names[i]}
-              placeholder={`Player ${i + 1}`}
-              maxLength={12}
-              onInput={(e) => {
-                const next = names.slice();
-                next[i] = (e.target as HTMLInputElement).value;
-                setNames(next);
-              }}
-            />
+            <span class="player-row__badge" style={{ '--player-color': colors[i] }}>
+              <PlayerBadge player={{ icon: r.icon, shape: r.shape, color: colors[i] }} size="1.5em" />
+            </span>
+            {r.profileId ? (
+              <span class="player-row__name">
+                {r.name}
+                <button class="btn btn--sm" aria-label={`Remove ${r.name}`} onClick={() => setRow(i, { name: '' })}>✕</button>
+              </span>
+            ) : (
+              <input
+                class="input"
+                value={rows[i].name}
+                placeholder={`Player ${i + 1} (guest)`}
+                maxLength={12}
+                onInput={(e) => setRow(i, { name: (e.target as HTMLInputElement).value })}
+              />
+            )}
             <div class="segmented segmented--sm">
               {CLOCKWISE.map((e) => (
                 <button class={edges[i] === e ? 'on' : ''} onClick={() => chooseEdge(i, e)}>{EDGE_LABEL[e]}</button>
