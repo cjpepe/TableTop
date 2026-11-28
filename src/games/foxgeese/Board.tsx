@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { BoardProps, Player } from '../../core/types';
 import { EDGE_ROTATION } from '../../core/seats';
 import { PieceStamp } from '../../shell/PlayerMark';
+import { Glide, Vanish, type Pt } from '../../shell/motion';
 import { N, POINTS, valid, type FoxMove, type FoxState } from './rules';
 
 type Props = BoardProps<FoxState, FoxMove>;
@@ -11,9 +12,15 @@ const STEP = (100 - 2 * PAD) / (N - 1);
 const pos = (i: number) => [PAD + (i % N) * STEP, PAD + Math.floor(i / N) * STEP];
 
 /** Tap a piece, then a destination. Board is rotated so the geese start nearest their player. */
-export function FoxBoard({ state, players, current, legalMoves, onMove }: Props) {
+export function FoxBoard({ state, players, current, legalMoves, onMove, justMoved }: Props) {
   const [selected, setSelected] = useState<number | null>(null);
   useEffect(() => setSelected(state.chain ? state.fox : null), [state]);
+
+  // The move just made slides over; a jumped goose vanishes as the fox lands.
+  const mv = justMoved?.move;
+  const slide = mv ? [pos(mv.from), pos(mv.to)] as Pt[] : null;
+  const jump = !!state.last?.capture && !!mv;
+  const eaten = jump ? justMoved!.from.geese.filter((g) => !state.geese.includes(g)) : [];
 
   const rot = EDGE_ROTATION[players[0].edge];
   const movable = new Set(legalMoves.map((m) => m.from));
@@ -59,10 +66,17 @@ export function FoxBoard({ state, players, current, legalMoves, onMove }: Props)
               {targets.some((t) => t.to === i) && <circle cx={x} cy={y} r="2.3" fill={players[current].color} opacity="0.8" />}
               {i === selected && <circle cx={x} cy={y} r="5.6" fill="none" stroke="var(--line)" stroke-width="0.8" />}
               {selected === null && movable.has(i) && <circle cx={x} cy={y} r="5.3" fill="none" stroke="var(--line)" stroke-width="0.35" opacity="0.5" />}
-              {isGoose && <Goose x={x} y={y} player={players[0]} />}
-              {isFox && <Fox x={x} y={y} player={players[1]} />}
+              {(isGoose || isFox) && (
+                <Glide id={justMoved?.id} path={mv?.to === i ? slide : null} stepMs={jump ? 340 : 240} lift={jump ? 1.45 : 1.15}>
+                  {isGoose ? <Goose x={x} y={y} player={players[0]} /> : <Fox x={x} y={y} player={players[1]} />}
+                </Glide>
+              )}
             </g>
           );
+        })}
+        {eaten.map((g) => {
+          const [x, y] = pos(g);
+          return <Vanish id={justMoved?.id} delay={200}><Goose x={x} y={y} player={players[0]} /></Vanish>;
         })}
       </g>
     </svg>
@@ -72,7 +86,7 @@ export function FoxBoard({ state, players, current, legalMoves, onMove }: Props)
 function Goose({ x, y, player }: { x: number; y: number; player: Player }) {
   return (
     <g pointer-events="none">
-      <circle cx={x} cy={y} r="4.2" fill="#f4f1ea" stroke={player.color} stroke-width="1.1" />
+      <circle cx={x} cy={y} r="4.2" style={{ fill: 'var(--piece-light)' }} stroke={player.color} stroke-width="1.1" />
       {player.icon
         ? <PieceStamp player={player} cx={x} cy={y} size={5} />
         : <circle cx={x} cy={y} r="1.3" fill={player.color} />}
@@ -88,7 +102,7 @@ function Fox({ x, y, player }: { x: number; y: number; player: Player }) {
         stroke="rgba(0,0,0,0.45)" stroke-width="0.5" />
       {player.icon
         ? <PieceStamp player={player} cx={x} cy={y} size={5} />
-        : <circle cx={x} cy={y} r="1.5" fill="#1b1d24" />}
+        : <circle cx={x} cy={y} r="1.5" style={{ fill: 'var(--piece-dark)' }} />}
     </g>
   );
 }

@@ -1,0 +1,10 @@
+.ur-sq { fill: var(--ur-sq); stroke: var(--ur-sq-edge); stroke-width: 0.3; }
+.ur-rosette ellipse, .ur-rosette circle { fill: none; stroke: var(--highlight); stroke-width: 0.45; opacity: 0.8; }
+.ur-pile { fill: rgba(255, 255, 255, 0.05); stroke: var(--border); stroke-width: 0.3; }
+.ur-pile--movable { stroke: var(--player-color); stroke-width: 0.7; }
+.ur-tap { cursor: pointer; }
+.ur-movable { animation: pulse 1100ms ease-in-out infinite; }
+.ur-roll { fill: var(--player-color); }
+.ur-roll-text { font-size: 4.2px; font-weight: 800; fill: var(--ink); pointer-events: none; }
+.ur-label { font-size: 2.8px; fill: var(--muted); font-weight: 600; }
+.ur-die { fill: var(--ur-die); stroke: var(--ur-die-edge); stroke-width: 0.25; }

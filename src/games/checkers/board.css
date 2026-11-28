@@ -1,0 +1,8 @@
+.checkers { touch-action: none; }
+.ck-dark { fill: var(--ck-dark); }
+.ck-light { fill: var(--ck-light); }
+.ck-last { fill: var(--highlight); opacity: 0.22; }
+.ck-ring { stroke-width: 0.8; }
+.ck-ring--selected { stroke: var(--line); stroke-width: 1.2; }
+.ck-ring--movable { stroke: var(--line); opacity: 0.45; }
+.ck-lifted { filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.6)); pointer-events: none; }

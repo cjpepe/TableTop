@@ -3,6 +3,7 @@ import { CheckersBoard } from './Board';
 import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { CheckersMove, CheckersOptions, CheckersState } from './rules';
+import './board.css';
 
 export const checkers: GameModule<CheckersState, CheckersMove, CheckersOptions> = {
   id: 'checkers',

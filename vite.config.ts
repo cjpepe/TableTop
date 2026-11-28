@@ -1,6 +1,44 @@
-import { defineConfig } from 'vite';
+import { writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { defineConfig, type Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
+
+const THEME_FILE = fileURLToPath(new URL('./src/theme/theme.json', import.meta.url));
+
+/** Dev server only: lets the in-app style editor save to src/theme/theme.json. */
+function themeSaver(): Plugin {
+  return {
+    name: 'tabletop-theme-saver',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__theme', (req, res) => {
+        if (req.method !== 'POST') {
+          res.statusCode = 405;
+          return res.end();
+        }
+        let body = '';
+        req.on('data', (chunk) => {
+          body += chunk;
+          if (body.length > 100_000) req.destroy();
+        });
+        req.on('end', () => {
+          try {
+            const t = JSON.parse(body);
+            const okValue = (v: unknown) => typeof v === 'string' || typeof v === 'number';
+            if (!t || typeof t.tokens !== 'object' || !Object.values(t.tokens).every(okValue)) throw new Error('bad tokens');
+            if (!Array.isArray(t.palette) || !t.palette.every((c: unknown) => typeof c === 'string')) throw new Error('bad palette');
+            writeFileSync(THEME_FILE, JSON.stringify({ tokens: t.tokens, palette: t.palette }, null, 2) + '\n');
+            res.end('ok');
+          } catch (e) {
+            res.statusCode = 400;
+            res.end(String(e));
+          }
+        });
+      });
+    },
+  };
+}
 
 // GitHub Pages serves the site at /<repo-name>/. Override with BASE_PATH if the repo is named differently.
 const PAGES_BASE = process.env.BASE_PATH ?? '/TableTop/';
@@ -9,6 +47,7 @@ export default defineConfig(({ command }) => ({
   base: command === 'build' ? PAGES_BASE : '/',
   plugins: [
     preact(),
+    themeSaver(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'favicon.ico', 'apple-touch-icon-180x180.png'],

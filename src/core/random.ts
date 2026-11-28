@@ -10,6 +10,18 @@ export function rng(seed: number): () => number {
   };
 }
 
+/**
+ * Random numbers for the game's nth dice roll. Keyed by (seed, n) so replaying a saved
+ * game's history reproduces every roll exactly. Changing this changes the dice in every
+ * saved game (random.test.ts pins the current output).
+ */
+export function rollStream(seed: number, n: number): () => number {
+  return rng(seed ^ Math.imul(n + 1, 0x9e3779b1));
+}
+
+/** One six-sided die from a random stream. */
+export const d6 = (rand: () => number) => 1 + Math.floor(rand() * 6);
+
 /** A fresh random seed, for GameModule.prepareOptions. */
 export const newSeed = () => Math.floor(Math.random() * 2 ** 31);
 

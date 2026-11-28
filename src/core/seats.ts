@@ -1,4 +1,5 @@
 import type { Edge, Shape } from './types';
+import { PALETTE } from '../theme';
 
 /** Degrees to rotate UI so it reads upright for a player seated at this edge. */
 export const EDGE_ROTATION: Record<Edge, number> = { S: 0, W: 90, N: 180, E: 270 };
@@ -18,9 +19,7 @@ export const DEFAULT_EDGES: Record<number, Edge[]> = {
   4: ['S', 'W', 'N', 'E'],
 };
 
-export const PLAYER_STYLES: { color: string; shape: Shape }[] = [
-  { color: '#4fa3ff', shape: 'circle' },
-  { color: '#ff6b5b', shape: 'cross' },
-  { color: '#3ddc97', shape: 'square' },
-  { color: '#ffc53d', shape: 'triangle' },
-];
+/** Default look per seat; colors are the first four theme palette colors. */
+export const PLAYER_STYLES: { readonly color: string; shape: Shape }[] = (['circle', 'cross', 'square', 'triangle'] as Shape[]).map(
+  (shape, i) => ({ shape, get color() { return PALETTE[i]; } }),
+);

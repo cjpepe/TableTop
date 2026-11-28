@@ -1,4 +1,4 @@
-import { rng } from '../../core/random';
+import { rollStream } from '../../core/random';
 
 /**
  * Royal Game of Ur (Finkel rules). Each player's pieces follow a 14-square path:
@@ -70,7 +70,7 @@ export function legalMoves(s: UrState): UrMove[] {
 export function applyMove(s: UrState, m: UrMove): UrState {
   const other = (1 - s.turn) as Side;
   if (m.t === 'roll') {
-    const rand = rng(s.seed ^ Math.imul(s.rolls + 1, 0x9e3779b1));
+    const rand = rollStream(s.seed, s.rolls);
     const dice = Array.from({ length: 4 }, () => (rand() < 0.5 ? 1 : 0));
     const rolled: UrState = { ...s, rolls: s.rolls + 1, dice, skipped: null };
     if (movesFrom(rolled).length) return rolled;

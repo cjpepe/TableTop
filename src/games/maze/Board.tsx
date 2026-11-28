@@ -221,8 +221,8 @@ function wallPath(cells: number[], n: number, cell: number): string {
 function Goal({ x, y, r }: { x: number; y: number; r: number }) {
   return (
     <g class="maze-goal">
-      <circle cx={x} cy={y} r={r} fill="none" stroke="#ffd76a" stroke-width={r * 0.25} />
-      <circle cx={x} cy={y} r={r * 0.4} fill="#ffd76a" />
+      <circle cx={x} cy={y} r={r} fill="none" style={{ stroke: 'var(--highlight)' }} stroke-width={r * 0.25} />
+      <circle cx={x} cy={y} r={r * 0.4} style={{ fill: 'var(--highlight)' }} />
     </g>
   );
 }

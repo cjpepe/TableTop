@@ -4,6 +4,7 @@ import { UrBoard } from './Board';
 import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { UrMove, UrOptions, UrState } from './rules';
+import './board.css';
 
 export const ur: GameModule<UrState, UrMove, UrOptions> = {
   id: 'ur',

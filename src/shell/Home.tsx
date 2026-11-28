@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { AnyGame } from '../core/types';
 import { deleteSave, listSaves, type SavedGame } from '../core/storage';
+import { canResume } from '../core/replay';
 import { GAMES, getGame } from '../games';
 import { PlayerBadge } from './PlayerMark';
 
@@ -11,7 +12,14 @@ interface Props {
 }
 
 export function Home({ onPick, onResume, onProfiles }: Props) {
-  const [saves, setSaves] = useState(() => listSaves().filter((s) => getGame(s.gameId)));
+  const [saves, setSaves] = useState(() =>
+    listSaves().filter((s) => {
+      // Saves the current rules can't replay (game removed, or its version bumped) are discarded.
+      if (canResume(getGame(s.gameId), s)) return true;
+      deleteSave(s.id);
+      return false;
+    }),
+  );
 
   const remove = (id: string) => {
     deleteSave(id);

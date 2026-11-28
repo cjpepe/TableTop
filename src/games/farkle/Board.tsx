@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { BoardProps } from '../../core/types';
 import { EDGE_ROTATION } from '../../core/seats';
 import { Die } from '../../shell/Die';
-import { scoreDice, selectionScore, type FarkleMove, type FarkleState } from './rules';
+import { scoreDice, selectionScore, sixDiceCombo, type FarkleMove, type FarkleState } from './rules';
 
 type Props = BoardProps<FarkleState, FarkleMove>;
 
@@ -10,7 +10,8 @@ type Props = BoardProps<FarkleState, FarkleMove>;
  * Dice tray + controls, rotated to face whoever's turn it is.
  * Tap dice to set them aside, then Roll the rest or Bank.
  */
-export function FarkleBoard({ state, players, current, onMove }: Props) {
+export function FarkleBoard({ state, players, current, onMove, justMoved }: Props) {
+  const freshRoll = justMoved?.move.t === 'roll';
   const [sel, setSel] = useState<number[]>([]);
   const [help, setHelp] = useState(false);
   useEffect(() => setSel([]), [state.rolls, state.turn]);
@@ -21,9 +22,13 @@ export function FarkleBoard({ state, players, current, onMove }: Props) {
   const rollCount = state.dice.length - sel.length || 6;
   const toggle = (i: number) => setSel(sel.includes(i) ? sel.filter((x) => x !== i) : [...sel, i]);
 
+  const combo = state.phase === 'rolled' ? sixDiceCombo(state.dice) : null;
+  const allSelected = sel.length === state.dice.length;
+
   let message = '';
   if (state.phase === 'farkled') message = `Farkle! No scoring dice${state.turnPoints ? `. ${state.turnPoints} points lost.` : '.'}`;
   else if (state.phase === 'start') message = 'Roll to start your turn.';
+  else if (combo && !allSelected) message = `${combo.name}! Take all six dice for ${combo.points.toLocaleString()}.`;
   else if (sel.length && !valid) message = 'Those dice don’t all score.';
   else if (state.hotDice) message = 'Hot dice! All six are back. Pick your scoring dice.';
   else if (!sel.length) message = 'Tap scoring dice to set them aside.';
@@ -62,12 +67,18 @@ export function FarkleBoard({ state, players, current, onMove }: Props) {
 
           <div class={`fk__tray ${state.phase === 'farkled' ? 'fk__tray--farkle' : ''}`}>
             {state.dice.map((f, i) => (
-              <Die key={`${state.rolls}-${i}`} face={f} selected={sel.includes(i)} rolling
+              <Die key={`${state.rolls}-${i}`} face={f} selected={sel.includes(i)} rolling={freshRoll}
                 onClick={state.phase === 'rolled' ? () => toggle(i) : undefined} />
             ))}
           </div>
 
           <p class="fk__msg">{message}</p>
+
+          {combo && !allSelected && (
+            <button class="btn" onClick={() => setSel(state.dice.map((_, i) => i))}>
+              Take all six ({combo.points.toLocaleString()})
+            </button>
+          )}
 
           <div class="fk__actions">
             {state.phase === 'start' && (

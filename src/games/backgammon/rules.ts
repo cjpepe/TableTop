@@ -1,4 +1,4 @@
-import { rng } from '../../core/random';
+import { d6, rollStream } from '../../core/random';
 
 /**
  * Backgammon, single game (no cube). Board: points 1..24 as signed counts,
@@ -61,8 +61,8 @@ export function init(o: BgOptions): BgState {
 }
 
 function rollDice(s: BgState): { dice: number[]; rolls: number } {
-  const rand = rng(s.seed ^ Math.imul(s.rolls + 1, 0x9e3779b1));
-  return { dice: [1 + Math.floor(rand() * 6), 1 + Math.floor(rand() * 6)], rolls: s.rolls + 1 };
+  const rand = rollStream(s.seed, s.rolls);
+  return { dice: [d6(rand), d6(rand)], rolls: s.rolls + 1 };
 }
 
 const allHome = (s: BgState, p: Side) => {

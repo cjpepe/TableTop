@@ -3,6 +3,7 @@ import { ReversiBoard } from './Board';
 import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { ReversiState } from './rules';
+import './board.css';
 
 export const reversi: GameModule<ReversiState, number, Record<string, never>> = {
   id: 'reversi',

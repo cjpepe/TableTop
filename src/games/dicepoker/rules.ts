@@ -1,4 +1,4 @@
-import { rng } from '../../core/random';
+import { d6, rollStream } from '../../core/random';
 
 /**
  * Dice Poker: the classic 13-box five-dice scorecard game.
@@ -106,7 +106,7 @@ export function applyMove(s: DicePokerState, m: DicePokerMove): DicePokerState {
   if (m.t === 'roll') {
     // Each die slot draws from its own stream, so holding dice doesn't change the others.
     const dice = Array.from({ length: 5 }, (_, i) =>
-      s.dice && m.hold[i] ? s.dice[i] : 1 + Math.floor(rng(s.seed ^ Math.imul(s.rolls * 5 + i + 1, 0x9e3779b1))() * 6));
+      s.dice && m.hold[i] ? s.dice[i] : d6(rollStream(s.seed, s.rolls * 5 + i)));
     return { ...s, dice, rolls: s.rolls + 1, rollsLeft: s.rollsLeft - 1 };
   }
   const d = s.dice!;

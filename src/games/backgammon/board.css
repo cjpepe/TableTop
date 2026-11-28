@@ -1,0 +1,9 @@
+.bg-board { fill: var(--bg-board); }
+.bg-bar { fill: var(--bg-bar); }
+.bg-tri--a { fill: var(--bg-tri-a); }
+.bg-tri--b { fill: var(--bg-tri-b); }
+.bg-point { cursor: pointer; }
+.bg-tray { fill: var(--bg-bar); stroke: var(--border); stroke-width: 0.3; }
+.bg-count { font-size: 3px; font-weight: 800; fill: var(--ink); pointer-events: none; }
+.bg-roll { font-size: 3.6px; font-weight: 800; fill: var(--ink); pointer-events: none; }
+.bg-note { font-size: 2.6px; fill: var(--piece-light); font-weight: 600; }

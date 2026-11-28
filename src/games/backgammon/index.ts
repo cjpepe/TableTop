@@ -4,6 +4,7 @@ import { BackgammonBoard } from './Board';
 import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { BgMove, BgOptions, BgState } from './rules';
+import './board.css';
 
 export const backgammon: GameModule<BgState, BgMove, BgOptions> = {
   id: 'backgammon',

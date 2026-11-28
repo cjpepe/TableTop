@@ -1,0 +1,32 @@
+.fk {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqmin;
+  padding: 4cqmin;
+  background: var(--surface);
+  border-radius: 5%;
+  transform: rotate(var(--rot));
+  transition: transform 450ms ease;
+  font-size: 3.8cqmin;
+}
+.fk .btn { font-size: 1em; min-height: 2.6em; }
+.fk__top { position: absolute; top: 3cqmin; left: 4cqmin; right: 4cqmin; display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
+.fk__final { background: color-mix(in srgb, var(--highlight) 22%, transparent); color: var(--highlight); padding: 0.3em 0.8em; border-radius: 8px; font-weight: 700; }
+.fk__turn { display: flex; align-items: baseline; gap: 0.5em; }
+.fk__name { font-weight: 700; color: var(--player-color); }
+.fk__points { font-size: 2em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fk__kept { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8em; min-height: 6cqmin; }
+.fk__group { display: inline-flex; align-items: center; gap: 0.25em; }
+.fk__tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5cqmin; min-height: 14cqmin; max-width: 80cqmin; }
+.fk__tray--farkle .die { opacity: 0.5; }
+.fk__msg { margin: 0; min-height: 1.3em; color: var(--muted); text-align: center; }
+.fk__actions { display: flex; gap: 2cqmin; }
+.fk__help { width: 100%; max-width: 70cqmin; font-size: 0.9em; }
+.fk__help table { width: 100%; border-collapse: collapse; }
+.fk__help td { padding: 0.25em 0.4em; border-bottom: 1px solid var(--border); }
+.fk__help td:last-child { text-align: right; font-weight: 600; }

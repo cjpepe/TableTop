@@ -2,7 +2,7 @@
  * Farkle with common modern scoring. Dice come from a seeded RNG keyed by
  * (seed, roll number) so replaying history reproduces every roll exactly.
  */
-import { rng } from '../../core/random';
+import { d6, rollStream } from '../../core/random';
 
 export interface FarkleOptions {
   target: number;
@@ -82,6 +82,24 @@ function bestAll(counts: number[], total: number): number {
   return best;
 }
 
+/**
+ * A combo that needs all six dice (straight, three pairs, etc.), if the roll is one.
+ * These are easy to miss since no single die scores on its own.
+ */
+export function sixDiceCombo(dice: number[]): { name: string; points: number } | null {
+  if (dice.length !== 6) return null;
+  const counts = [0, 0, 0, 0, 0, 0, 0];
+  for (const f of dice) counts[f]++;
+  const groups = counts.slice(1).filter((c) => c > 0).sort((a, b) => a - b).join(',');
+  const name =
+    groups === '1,1,1,1,1,1' ? 'Straight'
+    : groups === '2,2,2' ? 'Three pairs'
+    : groups === '3,3' ? 'Two triplets'
+    : groups === '2,4' ? 'Four of a kind + a pair'
+    : null;
+  return name ? { name, points: scoreDice(dice) } : null;
+}
+
 /** Whether any subset of the roll scores (otherwise it's a farkle). */
 export function hasScore(dice: number[]): boolean {
   const counts = [0, 0, 0, 0, 0, 0, 0];
@@ -94,8 +112,8 @@ export function hasScore(dice: number[]): boolean {
 // ---------- dice ----------
 
 function roll(seed: number, rollNo: number, count: number): number[] {
-  const rand = rng(seed ^ Math.imul(rollNo + 1, 0x9e3779b1));
-  return Array.from({ length: count }, () => 1 + Math.floor(rand() * 6));
+  const rand = rollStream(seed, rollNo);
+  return Array.from({ length: count }, () => d6(rand));
 }
 
 // ---------- game ----------

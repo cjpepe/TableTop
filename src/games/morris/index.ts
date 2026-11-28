@@ -3,6 +3,7 @@ import { MorrisBoard } from './Board';
 import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { MorrisMove, MorrisOptions, MorrisState } from './rules';
+import './board.css';
 
 export const morris: GameModule<MorrisState, MorrisMove, MorrisOptions> = {
   id: 'morris',

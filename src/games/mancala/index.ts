@@ -3,6 +3,7 @@ import { MancalaBoard } from './Board';
 import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { MancalaOptions, MancalaState } from './rules';
+import './board.css';
 
 export const mancala: GameModule<MancalaState, number, MancalaOptions> = {
   id: 'mancala',

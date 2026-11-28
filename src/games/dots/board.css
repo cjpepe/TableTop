@@ -1,0 +1,6 @@
+/* Dots and boxes: ghost line previews the line under your finger. */
+.dots-hit { cursor: pointer; }
+.dots-ghost { opacity: 0; pointer-events: none; transition: opacity 80ms; }
+.dots-hit:active .dots-ghost { opacity: 0.45; }
+@media (hover: hover) { .dots-hit:hover .dots-ghost { opacity: 0.25; } }
+.dots-last { filter: drop-shadow(0 0 1.2px currentColor); }

@@ -4,6 +4,7 @@ import { MemoryBoard } from './Board';
 import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { MemoryOptions, MemoryState } from './rules';
+import './board.css';
 
 export const memory: GameModule<MemoryState, number, MemoryOptions> = {
   id: 'memory',

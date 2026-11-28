@@ -4,6 +4,7 @@ import { FarkleBoard } from './Board';
 import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { FarkleMove, FarkleOptions, FarkleState } from './rules';
+import './board.css';
 
 export const farkle: GameModule<FarkleState, FarkleMove, FarkleOptions> = {
   id: 'farkle',
@@ -31,6 +32,17 @@ export const farkle: GameModule<FarkleState, FarkleMove, FarkleOptions> = {
   currentPlayer: (s) => s.turn,
   legalMoves: () => [],
   acceptsMove: rules.isValid,
+  sampleMoves: (s) => {
+    if (s.phase === 'start') return [{ t: 'roll', keep: [] }];
+    if (s.phase === 'farkled') return [{ t: 'end' }];
+    // Every scoring selection, kept and either rolled on or banked.
+    const moves: FarkleMove[] = [];
+    for (let mask = 1; mask < 1 << s.dice.length; mask++) {
+      const keep = s.dice.flatMap((_, i) => ((mask >> i) & 1 ? [i] : []));
+      if (rules.selectionScore(s, keep) > 0) moves.push({ t: 'roll', keep }, { t: 'bank', keep });
+    }
+    return moves;
+  },
   applyMove: rules.applyMove,
   scores: (s) => s.scores,
   playerStatus: (s, i) => {

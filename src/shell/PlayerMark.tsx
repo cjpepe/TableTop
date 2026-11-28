@@ -1,16 +1,16 @@
 import type { Player, Shape } from '../core/types';
 
-/** Shape drawn in a 24x24 coordinate box. Use inside an <svg>. */
+/** Shape drawn in a 24x24 coordinate box. Use inside an <svg>. `color` may be a CSS var(). */
 export function MarkShape({ shape, color }: { shape: Shape; color: string }) {
   switch (shape) {
     case 'circle':
-      return <circle cx="12" cy="12" r="8" fill="none" stroke={color} stroke-width="3.5" />;
+      return <circle cx="12" cy="12" r="8" fill="none" style={{ stroke: color }} stroke-width="3.5" />;
     case 'cross':
-      return <path d="M5 5 L19 19 M19 5 L5 19" stroke={color} stroke-width="3.5" stroke-linecap="round" />;
+      return <path d="M5 5 L19 19 M19 5 L5 19" style={{ stroke: color }} stroke-width="3.5" stroke-linecap="round" />;
     case 'square':
-      return <rect x="5" y="5" width="14" height="14" rx="2" fill={color} />;
+      return <rect x="5" y="5" width="14" height="14" rx="2" style={{ fill: color }} />;
     case 'triangle':
-      return <path d="M12 4 L21 19 L3 19 Z" fill={color} />;
+      return <path d="M12 4 L21 19 L3 19 Z" style={{ fill: color }} />;
   }
 }
 

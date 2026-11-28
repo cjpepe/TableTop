@@ -3,6 +3,7 @@ import { FoxBoard } from './Board';
 import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { FoxMove, FoxOptions, FoxState } from './rules';
+import './board.css';
 
 export const foxgeese: GameModule<FoxState, FoxMove, FoxOptions> = {
   id: 'foxgeese',

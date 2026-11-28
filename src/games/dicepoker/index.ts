@@ -4,6 +4,7 @@ import { DicePokerBoard } from './Board';
 import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { DicePokerMove, DicePokerOptions, DicePokerState } from './rules';
+import './board.css';
 
 export const dicepoker: GameModule<DicePokerState, DicePokerMove, DicePokerOptions> = {
   id: 'dicepoker',
@@ -20,6 +21,12 @@ export const dicepoker: GameModule<DicePokerState, DicePokerMove, DicePokerOptio
   currentPlayer: (s) => s.turn,
   legalMoves: () => [],
   acceptsMove: rules.isValid,
+  sampleMoves: (s, rand) => {
+    const moves: DicePokerMove[] = [];
+    if (s.rollsLeft > 0) moves.push({ t: 'roll', hold: s.dice ? s.dice.map(() => rand() < 0.5) : Array(5).fill(false) });
+    if (s.dice) s.cards[s.turn].forEach((v, box) => v === null && moves.push({ t: 'score', box }));
+    return moves;
+  },
   applyMove: rules.applyMove,
   scores: (s) => s.cards.map((_, p) => rules.total(s, p)),
   playerStatus: (s, i) => {

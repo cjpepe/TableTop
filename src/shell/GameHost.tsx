@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { AnyGame, Edge, Result } from '../core/types';
 import { deleteSave, markPlayed, putSave, type HistoryEntry, type SavedGame } from '../core/storage';
 import { useWakeLock } from '../core/device';
+import { isLegalMove, replay } from '../core/replay';
 import { Table } from './Table';
 import { PlayerStrip } from './PlayerStrip';
 import { Menu } from './Menu';
@@ -32,10 +33,7 @@ export function GameHost({ game, save, showTutorial, onHome, onRematch }: Props)
   useWakeLock();
   useEffect(() => markPlayed(game.id), []);
 
-  const state = useMemo(
-    () => history.reduce((s, h) => game.applyMove(s, h.m), game.init(players, save.options)),
-    [history],
-  );
+  const state = useMemo(() => replay(game, save, history), [history]);
   const result = game.result(state);
   const current = game.currentPlayer(state);
   const legalMoves = useMemo(() => (result ? [] : game.legalMoves(state)), [state]);
@@ -57,14 +55,33 @@ export function GameHost({ game, save, showTutorial, onHome, onRematch }: Props)
     else putSave({ ...save, history, lock, updatedAt: Date.now() });
   }, [history]);
 
+  // Latest history, including moves made since the last render. Two moves sent before a
+  // re-render (e.g. a double tap) are each checked against the state the previous one left.
+  const latest = useRef(history);
+  latest.current = history;
+  // Boards animate only moves made just now (not loading, take-back or restart).
+  // Each new move gets a fresh id so boards can tell consecutive moves apart.
+  const moveSerial = useRef(0);
+  const [freshMove, setFreshMove] = useState(0);
+  const commit = (next: HistoryEntry[], isMove = false) => {
+    latest.current = next;
+    setFreshMove(isMove ? ++moveSerial.current : 0);
+    setHistory(next);
+  };
+  const before = useMemo(
+    () => (freshMove && history.length ? replay(game, save, history.slice(0, -1)) : null),
+    [history, freshMove],
+  );
+  const justMoved = before !== null ? { from: before, move: history[history.length - 1].m, id: freshMove } : undefined;
+
   const onMove = (m: unknown) => {
-    if (result) return;
-    const key = JSON.stringify(m);
-    const ok = game.acceptsMove ? game.acceptsMove(state, m) : legalMoves.some((l) => JSON.stringify(l) === key);
-    if (!ok) return;
+    const h = latest.current;
+    const s = h === history ? state : replay(game, save, h);
+    if (game.result(s) || !isLegalMove(game, s, m, h === history ? legalMoves : undefined)) return;
+    const mover = game.currentPlayer(s);
     // A move by a different player than the last one starts a new turn and locks everything before it.
-    if (history.length && history[history.length - 1].p !== current) setLock(history.length);
-    setHistory([...history, { p: current, m }]);
+    if (h.length && h[h.length - 1].p !== mover) setLock(h.length);
+    commit([...h, { p: mover, m }], true);
   };
 
   // Take-back: the last mover may undo their moves one at a time, but only moves from the
@@ -72,7 +89,7 @@ export function GameHost({ game, save, showTutorial, onHome, onRematch }: Props)
   const lastEntry = history.length > lock ? history[history.length - 1] : null;
   const lastMover =
     lastEntry && !game.noTakeBack && (game.canUndo?.(lastEntry.m) ?? true) ? lastEntry.p : null;
-  const takeBack = () => setHistory(history.slice(0, -1));
+  const takeBack = () => commit(latest.current.slice(0, -1));
 
   // After the game, show the result label alongside any game-specific status (e.g. a run time).
   const statusFor = (i: number) => {
@@ -106,14 +123,14 @@ export function GameHost({ game, save, showTutorial, onHome, onRematch }: Props)
   return (
     <>
       <Table seats={seats} active={result ? undefined : { edge: players[current].edge, color: players[current].color }}>
-        <Board state={state} players={players} current={current} legalMoves={legalMoves} onMove={onMove} />
+        <Board state={state} players={players} current={current} legalMoves={legalMoves} onMove={onMove} justMoved={justMoved} />
       </Table>
       {menuEdge && (
         <Menu
           edge={menuEdge}
           onClose={() => setMenuEdge(null)}
           onHowToPlay={() => { setTutorialEdge(menuEdge); setMenuEdge(null); }}
-          onRestart={() => { setHistory([]); setLock(0); setMenuEdge(null); }}
+          onRestart={() => { commit([]); setLock(0); setMenuEdge(null); }}
           onHome={onHome}
         />
       )}

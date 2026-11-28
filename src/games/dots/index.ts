@@ -3,6 +3,7 @@ import { DotsBoard } from './Board';
 import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { DotsOptions, DotsState } from './rules';
+import './board.css';
 
 export const dots: GameModule<DotsState, number, DotsOptions> = {
   id: 'dots',

@@ -1,0 +1,29 @@
+.maze { touch-action: none; }
+.maze-walls { stroke: var(--line); stroke-linecap: square; fill: none; }
+.maze-start { fill: rgba(255, 255, 255, 0.08); }
+.maze-fog { fill: var(--surface); }
+.maze-timer { font-size: 6px; font-weight: 700; fill: var(--text); font-variant-numeric: tabular-nums; }
+.maze-quit { cursor: pointer; }
+.maze-quit rect { fill: var(--surface-2); stroke: var(--border); stroke-width: 0.3; }
+.maze-quit text { font-size: 3.2px; fill: var(--muted); font-weight: 600; }
+.maze-panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: rotate(var(--rot));
+  background: var(--surface);
+  border-radius: 5%;
+}
+.maze-panel--results { background: color-mix(in srgb, var(--surface) 92%, transparent); }
+.maze-panel__inner { width: min(80%, 420px); text-align: center; font-size: clamp(15px, 2.6vmin, 22px); }
+.maze-panel__who { font-size: 1.6em; font-weight: 700; margin: 0 0 0.3em; }
+
+/* Best-times list (in-game results and on the setup screen) */
+.records h2 { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0.6em 0; }
+.records ol { list-style: none; padding: 0; margin: 0; text-align: left; }
+.records li { display: flex; gap: 0.8em; padding: 0.3em 0.6em; border-radius: 8px; }
+.records__rank { width: 1.5em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.records__name { flex: 1; font-weight: 600; }
+.records__time { font-variant-numeric: tabular-nums; }
+.records__new { background: color-mix(in srgb, var(--highlight) 22%, transparent); }

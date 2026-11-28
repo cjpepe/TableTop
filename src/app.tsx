@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { AnyGame } from './core/types';
 import { newSave, type SavedGame } from './core/storage';
 import { enterFullscreen } from './core/device';
+import { saveOptions } from './core/replay';
 import { getGame } from './games';
+import { ErrorBoundary } from './shell/ErrorBoundary';
 import { Home } from './shell/Home';
 import { Setup } from './shell/Setup';
 import { Profiles } from './shell/Profiles';
@@ -22,6 +24,16 @@ export function App() {
 
   const home = () => nav.leave(() => setRoute({ screen: 'home' }));
 
+  // Keyed by screen (and save) so a crash on one screen is forgotten after navigating away.
+  const key = route.screen === 'play' ? route.save.id : route.screen;
+  return (
+    <ErrorBoundary key={key} onHome={home}>
+      <Screen route={route} setRoute={setRoute} home={home} />
+    </ErrorBoundary>
+  );
+}
+
+function Screen({ route, setRoute, home }: { route: Route; setRoute: (r: Route) => void; home: () => void }) {
   switch (route.screen) {
     case 'home':
       return (
@@ -45,7 +57,7 @@ export function App() {
           onBack={home}
           onStart={(players, options, showTutorial) => {
             enterFullscreen();
-            setRoute({ screen: 'play', game: route.game, save: newSave(route.game.id, options, players), showTutorial });
+            setRoute({ screen: 'play', game: route.game, save: newSave(route.game, options, players), showTutorial });
           }}
         />
       );
@@ -54,8 +66,9 @@ export function App() {
       // Rematch: same players and options; rotate order so a different player starts.
       const rematch = () => {
         const players = [...save.players.slice(1), save.players[0]];
-        const options = game.prepareOptions ? game.prepareOptions(save.options) : save.options;
-        setRoute({ screen: 'play', game, save: newSave(game.id, options, players) });
+        const base = saveOptions(game, save);
+        const options = game.prepareOptions ? game.prepareOptions(base) : base;
+        setRoute({ screen: 'play', game, save: newSave(game, options, players) });
       };
       return (
         <GameHost key={save.id} game={game} save={save} showTutorial={route.showTutorial} onHome={home} onRematch={rematch} />

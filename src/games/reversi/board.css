@@ -1,0 +1,4 @@
+.reversi-felt { fill: var(--reversi-felt); }
+.reversi-hit { cursor: pointer; }
+.reversi-hint { opacity: 0.55; pointer-events: none; }
+.reversi-hit:active .reversi-hint { opacity: 1; }

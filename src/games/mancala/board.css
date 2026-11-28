@@ -1,0 +1,15 @@
+.mc-board { fill: var(--mc-board); stroke: var(--mc-pit); stroke-width: 0.6; }
+.mc-pit { fill: var(--mc-pit); transition: fill 300ms; }
+.mc-sown { fill: var(--mc-sown); }
+.mc-hit { cursor: pointer; }
+.mc-hit:active .mc-pit { fill: var(--mc-press); }
+.mc-ring { opacity: 0.85; }
+.mc-count { font-size: 3.4px; font-weight: 700; fill: var(--text); pointer-events: none; }
+.mc-count--big { font-size: 5px; }
+/* Seeds in hand while sowing: glides between pits, held up off the board. */
+.mc-hand {
+  transition-property: transform;
+  transition-timing-function: ease-in-out;
+  filter: drop-shadow(0 1.2px 0.8px rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+}

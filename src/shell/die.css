@@ -1,0 +1,19 @@
+/* Six-sided die (shell/Die.tsx), used by Farkle and Dice Poker. */
+.die {
+  width: 13cqmin;
+  height: 13cqmin;
+  padding: 1.6cqmin;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  gap: 0.6cqmin;
+  background: var(--die-face);
+  border: 0.6cqmin solid transparent;
+  border-radius: 2.4cqmin;
+  box-shadow: 0 0.6cqmin 0 var(--die-shadow);
+  transition: transform 120ms, border-color 120ms;
+}
+.die:disabled { cursor: default; color: inherit; }
+.die--small { width: 5.5cqmin; height: 5.5cqmin; padding: 0.7cqmin; gap: 0.2cqmin; border-radius: 1cqmin; border-width: 0; box-shadow: none; }
+.die--selected { border-color: var(--player-color); transform: translateY(-1.2cqmin); box-shadow: 0 1.8cqmin 0 color-mix(in srgb, var(--player-color) 50%, #000); }
+.pip { background: var(--die-pip); border-radius: 50%; }
+/* Rolling dice tumble in via shell/motion.tsx (useTumble). */

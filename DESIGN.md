@@ -44,35 +44,43 @@ Online multiplayer, accounts, ads, AI opponents, trivia, hidden-information game
 ## Architecture
 ```
 src/
-  shell/        Home, PlayerSetup, ResumeList, GameHost, PlayerStrip, Menu
-  core/         types, seat/rotation helpers, storage, wake lock
+  shell/        Home, Setup, Profiles, GameHost, Table, PlayerStrip, Menu, Tutorial, ErrorBoundary, Die
+  core/         types (GameModule contract), seats, storage (all localStorage access), replay, random, profiles, device
+  theme/        theme.json tokens + dev-only style editor
   games/
-    tictactoe/  rules.ts, Board.tsx, index.ts
-    dots/
-    checkers/
-    reversi/
+    index.ts    the GAMES registry
+    games.test.ts  contract + random-playthrough tests run against every game
+    <game>/     index.ts (module), rules.ts (pure), rules.test.ts, Board.tsx, board.css, tutorial.ts
 ```
+`styles.css` holds only shared styles; each game's styles are in its own `board.css`, imported by its `index.ts`.
+
+**Tests:** `npm test` (Vitest) runs on every deploy. `games.test.ts` plays every setup of every game to the end with random moves, so a new game is covered automatically; games that use `acceptsMove` must provide `sampleMoves` for it. `core/random.test.ts` pins the dice for a fixed seed.
+
+**Saves and versions:** a save stores moves, not state, and replays them through the current rules (`core/replay.ts`). Options added later are filled from `defaultOptions`. When a rules change would make old saves replay differently (move format, dice, what a move does), bump the game's `version`; saves from another version are dropped from the Resume list. A crash while drawing a screen shows a "Back to home" screen instead of a blank page.
 
 ### Game module contract
+The full, commented contract is `GameModule` in `src/core/types.ts`. Core fields:
 ```ts
 interface GameModule<S, M, O> {
-  id: string;
-  name: string;
-  minPlayers: number;
-  maxPlayers: number;
+  id, name, description, tutorial;
+  version?: number;                     // bump when old saves would replay differently
+  minPlayers, maxPlayers;
   seatConstraint?: 'opposite';          // e.g. checkers
   defaultOptions: O;
+  optionFields?: OptionField<O>[];      // keys/values type-checked against O
   init(players: Player[], options: O): S;
   currentPlayer(state: S): number;
   legalMoves(state: S): M[];
+  acceptsMove?(state, move): boolean;   // free-form moves instead of legalMoves...
+  sampleMoves?(state, rand): M[];       // ...plus some valid ones for the tests
   applyMove(state: S, move: M): S;      // pure
   result(state: S): Result | null;      // winner(s)/draw, null if ongoing
-  scores?(state: S): number[];
+  scores?, playerStatus?, noTakeBack?, canUndo?, prepareOptions?, SetupExtra?;
   Board: ComponentType<BoardProps<S, M>>;
 }
 ```
 - Rules are pure and serializable → auto-save, undo, and resume are generic in `GameHost`.
-- Saved game = `{ gameId, options, players, history: M[], state }`. Take-back = pop the current turn's moves from history and replay.
+- Saved game = `{ gameId, v, options, players, history: {p, m}[] }`. Take-back = pop the current turn's moves from history and replay.
 
 ### Player / seat
 ```ts
@@ -161,6 +169,11 @@ Saved on the device: name, emoji icon (curated set of 40), favorite color (8-col
 - **Colors**: profiles claim their favorite first (seat order breaks ties); anyone clashing gets the next free palette color.
 - **Icons in-game**: strips and resume list everywhere; the icon *is* the mark in tic-tac-toe, dots-and-boxes boxes, Memory pair badges and the maze marker; it's stamped on pieces in Reversi, Checkers, Morris, Ur, Backgammon and Fox and Geese. Guests keep the shape marks.
 - Saved games keep a copy of each player, so editing a profile doesn't change games in progress.
+
+## Theme & style editor
+All colors, the font, text size, corner roundness, button height, strip thickness and board margin are theme tokens in `src/theme/theme.json` (labels/groups in `schema.ts`), set as CSS custom properties on `:root` at startup; the player palette lives there too. CSS and boards reference `var(--token)` only — no hard-coded colors.
+- **Editor** (dev server only, not in the build): a **Style** button in the top-left corner opens a panel with color pickers, sliders and a font menu that update the running app live. **Pick** then tap anything to list just the settings that style it. Undo / Revert / **Save** (writes `theme.json` through a dev-server endpoint). Unsaved edits survive reloads in the same tab.
+- Works on the Fold too: run `npm run dev` and open the LAN URL on the phone; Save writes to the PC.
 
 ## Open / Later
 - Trivia (bundled offline bank) — v2.

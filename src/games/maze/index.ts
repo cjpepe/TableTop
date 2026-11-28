@@ -6,6 +6,7 @@ import { tutorial } from './tutorial';
 import { Records } from './Records';
 import * as rules from './rules';
 import type { MazeOptions, MazeState, RunResult } from './rules';
+import './board.css';
 
 export const maze: GameModule<MazeState, RunResult, MazeOptions> = {
   id: 'maze',
@@ -43,6 +44,7 @@ export const maze: GameModule<MazeState, RunResult, MazeOptions> = {
   legalMoves: () => [],
   acceptsMove: (s, m) =>
     !rules.isOver(s) && typeof m === 'object' && m !== null && (m.ms === null || (typeof m.ms === 'number' && m.ms > 0)),
+  sampleMoves: (_s, rand) => [{ ms: rand() < 0.1 ? null : 5000 + Math.floor(rand() * 60000), rank: null }],
   applyMove: rules.applyMove,
   playerStatus: (s, i) => {
     const run = s.runs[i];

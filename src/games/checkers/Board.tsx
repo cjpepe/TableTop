@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { BoardProps } from '../../core/types';
 import { EDGE_ROTATION } from '../../core/seats';
 import { PieceStamp } from '../../shell/PlayerMark';
+import { Glide, Vanish, type Pt } from '../../shell/motion';
 import { isDark, N, type CheckersMove, type CheckersState, type Piece } from './rules';
 
 type Props = BoardProps<CheckersState, CheckersMove>;
@@ -26,11 +27,13 @@ interface Drag {
  * coordinates with player 0 at the bottom; the board group is rotated so player 0's
  * home row faces their seat, and pointer positions are mapped back through it.
  */
-export function CheckersBoard({ state, players, current, legalMoves, onMove }: Props) {
+export function CheckersBoard({ state, players, current, legalMoves, onMove, justMoved }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const gRef = useRef<SVGGElement>(null);
   const [selected, setSelected] = useState<number | null>(state.chain);
   const [drag, setDrag] = useState<Drag | null>(null);
+  // A move made by dragging is already where it belongs; only tapped moves slide over.
+  const dropped = useRef<CheckersMove | null>(null);
 
   useEffect(() => {
     setSelected(state.chain);
@@ -87,8 +90,17 @@ export function CheckersBoard({ state, players, current, legalMoves, onMove }: P
     setDrag(null);
     if (!drag.moved) return; // a tap: piece stays selected for tap-to-move
     const m = moveTo(drag.from, cellAt(drag.x, drag.y + ahead * LIFT));
+    dropped.current = m ?? null;
     if (m) onMove(m);
   };
+
+  // Animate the move just made: the piece hops over (higher for a jump), and a jumped piece vanishes.
+  const center = (i: number): Pt => { const [x, y] = tl(i); return [x + SQ / 2, y + SQ / 2]; };
+  const mv = justMoved?.move;
+  const isJump = !!mv && Math.abs(Math.floor(mv.to / N) - Math.floor(mv.from / N)) === 2;
+  const slide = mv && dropped.current !== mv ? [center(mv.from), center(mv.to)] : null;
+  const jumped = mv && isJump ? (mv.from + mv.to) / 2 : null;
+  const jumpedPiece = jumped !== null ? justMoved!.from.cells[jumped] : null;
 
   const dropCell = drag?.moved ? cellAt(drag.x, drag.y + ahead * LIFT) : null;
 
@@ -130,11 +142,19 @@ export function CheckersBoard({ state, players, current, legalMoves, onMove }: P
           const [x, y] = tl(i);
           const dragging = drag?.moved && drag.from === i;
           return (
-            <PieceView piece={piece} players={players} cx={x + SQ / 2} cy={y + SQ / 2}
-              opacity={dragging ? 0.3 : 1}
-              ring={i === sel ? 'selected' : sel === null && movable.has(i) ? 'movable' : undefined} />
+            <Glide id={justMoved?.id} path={mv?.to === i ? slide : null} stepMs={isJump ? 320 : 220} lift={isJump ? 1.45 : 1.15}>
+              <PieceView piece={piece} players={players} cx={x + SQ / 2} cy={y + SQ / 2}
+                opacity={dragging ? 0.3 : 1}
+                ring={i === sel ? 'selected' : sel === null && movable.has(i) ? 'movable' : undefined} />
+            </Glide>
           );
         })}
+
+        {jumpedPiece && (
+          <Vanish id={justMoved!.id} delay={slide ? 190 : 0}>
+            <PieceView piece={jumpedPiece} players={players} cx={center(jumped!)[0]} cy={center(jumped!)[1]} />
+          </Vanish>
+        )}
 
         {drag?.moved && state.cells[drag.from] && (
           <PieceView piece={state.cells[drag.from]!} players={players} cx={drag.x} cy={drag.y + ahead * LIFT} lifted />
@@ -159,8 +179,8 @@ function PieceView({ piece, players, cx, cy, opacity, ring, lifted }: {
     <g opacity={opacity} class={lifted ? 'ck-lifted' : undefined}>
       {ring && <circle cx={cx} cy={cy} r={r + 1.1} fill="none" class={`ck-ring ck-ring--${ring}`} />}
       <circle cx={cx} cy={cy} r={r} fill={p.color} stroke="rgba(0,0,0,0.4)" stroke-width="0.6" />
-      {piece.k && <circle cx={cx} cy={cy} r={r * 0.78} fill="none" stroke="#ffd76a" stroke-width="1.1" />}
-      <PieceStamp player={p} color={piece.k ? '#ffd76a' : 'rgba(0,0,0,0.4)'} cx={cx} cy={cy} size={r * 0.95} />
+      {piece.k && <circle cx={cx} cy={cy} r={r * 0.78} fill="none" style={{ stroke: 'var(--highlight)' }} stroke-width="1.1" />}
+      <PieceStamp player={p} color={piece.k ? 'var(--highlight)' : 'rgba(0,0,0,0.4)'} cx={cx} cy={cy} size={r * 0.95} />
     </g>
   );
 }

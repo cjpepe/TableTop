@@ -13,7 +13,9 @@ type Props = BoardProps<DicePokerState, DicePokerMove>;
  * Current player's dice and scorecard, rotated to face them. Tap dice to hold,
  * Roll up to three times, then tap an empty box to score it.
  */
-export function DicePokerBoard({ state, players, current, onMove }: Props) {
+export function DicePokerBoard({ state, players, current, onMove, justMoved }: Props) {
+  // Dice that were held through the roll just made stay put; the rest tumble.
+  const roll = justMoved?.move.t === 'roll' ? justMoved.move : null;
   const [hold, setHold] = useState<boolean[]>(Array(5).fill(false));
   useEffect(() => setHold(Array(5).fill(false)), [state.turn, state.dice === null]);
 
@@ -47,7 +49,7 @@ export function DicePokerBoard({ state, players, current, onMove }: Props) {
 
       <div class="dp__dice">
         {(dice ?? [0, 0, 0, 0, 0]).map((f, i) => (
-          <Die key={`${hold[i] ? 'held' : state.rolls}-${i}`} face={f} selected={hold[i]} rolling={!!dice && !hold[i]}
+          <Die key={`${state.rolls}-${i}`} face={f} selected={hold[i]} rolling={!!roll && !roll.hold[i]}
             onClick={dice && canRoll ? () => setHold(hold.map((h, k) => (k === i ? !h : h))) : undefined} />
         ))}
       </div>

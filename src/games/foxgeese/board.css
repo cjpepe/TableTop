@@ -1,0 +1,2 @@
+.fg-point { cursor: pointer; }
+.fg-last { fill: var(--highlight); opacity: 0.16; }

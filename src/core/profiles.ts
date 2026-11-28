@@ -1,5 +1,8 @@
 /** Saved player profiles (name, emoji icon, favorite color), stored on the device. */
-const KEY = 'tabletop.profiles';
+import { newId, readJSON, writeJSON } from './storage';
+import { PALETTE } from '../theme';
+
+const KEY = 'profiles';
 
 export interface Profile {
   id: string;
@@ -16,40 +19,26 @@ export const PROFILE_ICONS = [
 ];
 
 /**
- * Player colors: the first four are the seat defaults. All are distinct on the dark
- * background; players are also told apart by icon/shape, never by color alone.
+ * Player colors (from the theme): the first four are the seat defaults. Players are also
+ * told apart by icon/shape, never by color alone.
  */
-export const PALETTE = ['#4fa3ff', '#ff6b5b', '#3ddc97', '#ffc53d', '#b38cff', '#ff8fc7', '#3dd6d0', '#ff9f40'];
+export { PALETTE };
 
-export function listProfiles(): Profile[] {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Profile[];
-  } catch {
-    return [];
-  }
-}
-
-function writeAll(list: Profile[]) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(list));
-  } catch {
-    // Storage unavailable; profiles just won't persist.
-  }
-}
+export const listProfiles = (): Profile[] => readJSON<Profile[]>(KEY, []);
 
 export function saveProfile(p: Profile) {
   const list = listProfiles();
   const i = list.findIndex((x) => x.id === p.id);
   if (i >= 0) list[i] = p;
   else list.push(p);
-  writeAll(list);
+  writeJSON(KEY, list);
 }
 
 export function deleteProfile(id: string) {
-  writeAll(listProfiles().filter((p) => p.id !== id));
+  writeJSON(KEY, listProfiles().filter((p) => p.id !== id));
 }
 
-export const newProfileId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+export const newProfileId = () => newId('p');
 
 /**
  * Assign colors so no two players share one. Profiles (`favored`) claim their favorite

@@ -1,5 +1,7 @@
 /** All-time best maze times, per size + fog setting, stored on the device. */
-const KEY = 'tabletop.maze.records';
+import { readJSON, writeJSON } from '../../core/storage';
+
+const KEY = 'maze.records';
 const KEEP = 10;
 
 export interface MazeRecord {
@@ -12,13 +14,7 @@ type All = Record<string, MazeRecord[]>;
 
 export const recordKey = (size: number, fog: boolean) => `${size}${fog ? '-fog' : ''}`;
 
-function readAll(): All {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) ?? '{}') as All;
-  } catch {
-    return {};
-  }
-}
+const readAll = () => readJSON<All>(KEY, {});
 
 export function getRecords(key: string): MazeRecord[] {
   return readAll()[key] ?? [];
@@ -34,10 +30,5 @@ export function addRecord(key: string, name: string, ms: number): number | null 
   if (pos >= KEEP) return null;
   list.splice(pos, 0, entry);
   all[key] = list.slice(0, KEEP);
-  try {
-    localStorage.setItem(KEY, JSON.stringify(all));
-  } catch {
-    return null;
-  }
-  return pos + 1;
+  return writeJSON(KEY, all) ? pos + 1 : null;
 }
