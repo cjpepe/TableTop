@@ -1,5 +1,6 @@
 import { h } from 'preact';
 import type { GameModule } from '../../core/types';
+import { newSeed } from '../../core/random';
 import { MazeBoard } from './Board';
 import { Records } from './Records';
 import * as rules from './rules';
@@ -33,7 +34,7 @@ export const maze: GameModule<MazeState, RunResult, MazeOptions> = {
       ],
     },
   ],
-  prepareOptions: (o) => ({ ...o, seed: Math.floor(Math.random() * 2 ** 31) }),
+  prepareOptions: (o) => ({ ...o, seed: newSeed() }),
   SetupExtra: ({ options }) => h(Records, { size: options.size, fog: options.fog }),
   init: (players, options) => rules.init(players.length, options),
   currentPlayer: (s) => Math.min(s.current, s.runs.length - 1),

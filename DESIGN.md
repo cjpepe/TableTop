@@ -106,6 +106,9 @@ Rotation per edge: S=0°, W=90°, N=180°, E=270°.
 - Dice tray and controls rotate to face the current player. Tap dice to set aside (selection score shown live), then **Roll N** or **Bank**. Hot dice → roll all six. Farkle → points lost, tap **Next player**. Scoring reference available in-game.
 - Rolls are seeded by (game seed, roll number) so replay/resume reproduces them. **No take-back**, since undoing a roll would let a player peek at the next dice.
 
+## Memory
+2–4 players; 16, 30 or 36 cards (4×4, 6×5, 6×6) with emoji pictures, shuffled from a seed set at setup. Flip two cards: a match scores the pair (owner's color + mark on the cards) and keeps the turn; a miss leaves both face up until anyone taps the board, then the turn passes. Face-up pictures rotate to face the current player. No take-back (undoing a flip would let you peek).
+
 ## Maze race
 Timed, take-turns game (1–4 players), not move-by-move.
 - Everyone in a round runs the **same** random maze (seeded at setup; rematch = new maze). Each runner sees it rotated to face their seat and mirrored for every other runner, so watching an earlier run doesn't give away the route.

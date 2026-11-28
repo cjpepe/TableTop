@@ -1,4 +1,5 @@
 import type { GameModule } from '../../core/types';
+import { newSeed } from '../../core/random';
 import { FarkleBoard } from './Board';
 import * as rules from './rules';
 import type { FarkleMove, FarkleOptions, FarkleState } from './rules';
@@ -23,7 +24,7 @@ export const farkle: GameModule<FarkleState, FarkleMove, FarkleOptions> = {
       ],
     },
   ],
-  prepareOptions: (o) => ({ ...o, seed: Math.floor(Math.random() * 2 ** 31) }),
+  prepareOptions: (o) => ({ ...o, seed: newSeed() }),
   init: (players, options) => rules.init(players.length, options),
   currentPlayer: (s) => s.turn,
   legalMoves: () => [],

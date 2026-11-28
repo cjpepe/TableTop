@@ -6,6 +6,8 @@
  * bottom-left cell, exit is the top-right cell. The board rotates/mirrors the view
  * per runner, which doesn't change the maze itself.
  */
+import { rng } from '../../core/random';
+
 export const OPEN_N = 1, OPEN_E = 2, OPEN_S = 4, OPEN_W = 8;
 
 export const DIRS = [
@@ -40,18 +42,6 @@ export interface MazeState {
 
 export const startCell = (n: number) => (n - 1) * n;
 export const exitCell = (n: number) => n - 1;
-
-/** Small seeded PRNG (mulberry32). */
-function rng(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** Recursive-backtracker maze: long winding corridors, exactly one path between any two cells. */
 export function generate(n: number, seed: number): number[] {
