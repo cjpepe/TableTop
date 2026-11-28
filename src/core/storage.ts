@@ -62,6 +62,18 @@ export function deleteSave(id: string) {
   write(SAVES_KEY, listSaves().filter((s) => s.id !== id));
 }
 
+const PLAYED_KEY = 'tabletop.played';
+
+/** Whether a game has been started on this device before (tutorial defaults off after that). */
+export function hasPlayed(gameId: string): boolean {
+  return read<string[]>(PLAYED_KEY, []).includes(gameId);
+}
+
+export function markPlayed(gameId: string) {
+  const played = read<string[]>(PLAYED_KEY, []);
+  if (!played.includes(gameId)) write(PLAYED_KEY, [...played, gameId]);
+}
+
 export function loadRoster(): string[] {
   return read<string[]>(ROSTER_KEY, []);
 }

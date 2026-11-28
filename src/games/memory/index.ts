@@ -1,6 +1,7 @@
 import type { GameModule } from '../../core/types';
 import { newSeed } from '../../core/random';
 import { MemoryBoard } from './Board';
+import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { MemoryOptions, MemoryState } from './rules';
 
@@ -8,6 +9,7 @@ export const memory: GameModule<MemoryState, number, MemoryOptions> = {
   id: 'memory',
   name: 'Memory',
   description: 'Flip two cards to find a match. Find a pair and go again.',
+  tutorial,
   minPlayers: 2,
   maxPlayers: 4,
   // Undoing a flip would let a player peek at a card.

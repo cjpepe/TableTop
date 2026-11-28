@@ -1,5 +1,6 @@
 import type { GameModule } from '../../core/types';
 import { TttBoard } from './Board';
+import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { TttOptions, TttState } from './rules';
 
@@ -7,6 +8,7 @@ export const tictactoe: GameModule<TttState, number, TttOptions> = {
   id: 'tictactoe',
   name: 'Tic-tac-toe',
   description: 'Three in a row. Or four. Or a board made of boards.',
+  tutorial,
   minPlayers: 2,
   maxPlayers: 2,
   defaultOptions: { variant: 'classic' },

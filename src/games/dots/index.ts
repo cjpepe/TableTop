@@ -1,5 +1,6 @@
 import type { GameModule } from '../../core/types';
 import { DotsBoard } from './Board';
+import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { DotsOptions, DotsState } from './rules';
 
@@ -7,6 +8,7 @@ export const dots: GameModule<DotsState, number, DotsOptions> = {
   id: 'dots',
   name: 'Dots and boxes',
   description: 'Draw lines between dots. Close a box to claim it and go again.',
+  tutorial,
   minPlayers: 2,
   maxPlayers: 4,
   defaultOptions: { size: 4 },

@@ -31,10 +31,18 @@ export interface OptionField {
   choices: { value: string | number | boolean; label: string }[];
 }
 
+/** One page of a game's kid-friendly walkthrough. */
+export interface TutorialStep {
+  title: string;
+  text: string;
+}
+
 export interface GameModule<S, M, O> {
   id: string;
   name: string;
   description: string;
+  /** Step-by-step rules, shown via "Show tutorial" at setup and "How to play" in the menu. */
+  tutorial: TutorialStep[];
   minPlayers: number;
   maxPlayers: number;
   seatConstraint?: 'opposite';

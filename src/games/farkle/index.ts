@@ -1,6 +1,7 @@
 import type { GameModule } from '../../core/types';
 import { newSeed } from '../../core/random';
 import { FarkleBoard } from './Board';
+import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { FarkleMove, FarkleOptions, FarkleState } from './rules';
 
@@ -8,6 +9,7 @@ export const farkle: GameModule<FarkleState, FarkleMove, FarkleOptions> = {
   id: 'farkle',
   name: 'Farkle',
   description: 'Push your luck with six dice. Bank your points before you farkle.',
+  tutorial,
   minPlayers: 2,
   maxPlayers: 4,
   // Rolls are seeded per roll number; taking back a roll would let you peek at the dice.

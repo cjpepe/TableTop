@@ -1,12 +1,12 @@
 import { useState } from 'preact/hooks';
 import type { AnyGame, Edge, Player } from '../core/types';
 import { CLOCKWISE, DEFAULT_EDGES, EDGE_LABEL, OPPOSITE, PLAYER_STYLES } from '../core/seats';
-import { loadRoster, saveRoster } from '../core/storage';
+import { hasPlayed, loadRoster, saveRoster } from '../core/storage';
 import { PlayerMark } from './PlayerMark';
 
 interface Props {
   game: AnyGame;
-  onStart: (players: Player[], options: Record<string, unknown>) => void;
+  onStart: (players: Player[], options: Record<string, unknown>, showTutorial: boolean) => void;
   onBack: () => void;
 }
 
@@ -16,6 +16,8 @@ export function Setup({ game, onStart, onBack }: Props) {
   const [names, setNames] = useState(() => Array.from({ length: 4 }, (_, i) => roster[i] ?? ''));
   const [edges, setEdges] = useState<Edge[]>(DEFAULT_EDGES[game.minPlayers]);
   const [options, setOptions] = useState<Record<string, unknown>>({ ...game.defaultOptions });
+  // Tutorial defaults on the first time a game is played on this device.
+  const [tutorial, setTutorial] = useState(() => !hasPlayed(game.id));
 
   const counts = Array.from({ length: game.maxPlayers - game.minPlayers + 1 }, (_, i) => game.minPlayers + i);
   const seatError =
@@ -45,7 +47,7 @@ export function Setup({ game, onStart, onBack }: Props) {
     const startIdx = CLOCKWISE.indexOf(players[0].edge);
     const pos = (p: Player) => (CLOCKWISE.indexOf(p.edge) - startIdx + 4) % 4;
     const prepared = game.prepareOptions ? game.prepareOptions(options) : options;
-    onStart(players.sort((a, b) => pos(a) - pos(b)), prepared);
+    onStart(players.sort((a, b) => pos(a) - pos(b)), prepared, tutorial);
   };
 
   return (
@@ -105,6 +107,15 @@ export function Setup({ game, onStart, onBack }: Props) {
           </div>
         </section>
       ))}
+
+      <section>
+        <h2>Tutorial</h2>
+        <div class="segmented">
+          <button class={tutorial ? 'on' : ''} onClick={() => setTutorial(true)}>Show tutorial</button>
+          <button class={!tutorial ? 'on' : ''} onClick={() => setTutorial(false)}>Skip</button>
+        </div>
+        <p class="hint">A quick step-by-step guide to the rules. You can always open it from the in-game menu (How to play).</p>
+      </section>
 
       <button class="btn btn--primary btn--lg" disabled={!!seatError} onClick={start}>Start</button>
 

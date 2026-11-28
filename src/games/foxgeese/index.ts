@@ -1,5 +1,6 @@
 import type { GameModule } from '../../core/types';
 import { FoxBoard } from './Board';
+import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { FoxMove, FoxOptions, FoxState } from './rules';
 
@@ -7,6 +8,7 @@ export const foxgeese: GameModule<FoxState, FoxMove, FoxOptions> = {
   id: 'foxgeese',
   name: 'Fox and Geese',
   description: 'One fox against a flock. Geese try to trap the fox; the fox jumps to catch geese.',
+  tutorial,
   minPlayers: 2,
   maxPlayers: 2,
   seatConstraint: 'opposite',

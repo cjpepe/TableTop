@@ -1,14 +1,20 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { AnyGame, Edge, Result } from '../core/types';
-import { deleteSave, putSave, type HistoryEntry, type SavedGame } from '../core/storage';
+import { deleteSave, markPlayed, putSave, type HistoryEntry, type SavedGame } from '../core/storage';
 import { useWakeLock } from '../core/device';
 import { Table } from './Table';
 import { PlayerStrip } from './PlayerStrip';
 import { Menu } from './Menu';
+import { Tutorial } from './Tutorial';
+
+/** Fired by the app when the Android back button/gesture is used during a game. */
+export const BACK_EVENT = 'tabletop-back';
 
 interface Props {
   game: AnyGame;
   save: SavedGame;
+  /** Open the step-by-step tutorial when the game starts. */
+  showTutorial?: boolean;
   onHome: () => void;
   onRematch: () => void;
 }
@@ -17,12 +23,14 @@ interface Props {
  * Runs any GameModule: replays history into state, persists after every move,
  * and owns take-back, the per-seat menu and end-of-game controls.
  */
-export function GameHost({ game, save, onHome, onRematch }: Props) {
+export function GameHost({ game, save, showTutorial, onHome, onRematch }: Props) {
   const { players } = save;
   const [history, setHistory] = useState<HistoryEntry[]>(save.history);
   const [lock, setLock] = useState(() => save.lock ?? turnStart(save.history));
   const [menuEdge, setMenuEdge] = useState<Edge | null>(null);
+  const [tutorialEdge, setTutorialEdge] = useState<Edge | null>(showTutorial ? players[0].edge : null);
   useWakeLock();
+  useEffect(() => markPlayed(game.id), []);
 
   const state = useMemo(
     () => history.reduce((s, h) => game.applyMove(s, h.m), game.init(players, save.options)),
@@ -32,6 +40,17 @@ export function GameHost({ game, save, onHome, onRematch }: Props) {
   const current = game.currentPlayer(state);
   const legalMoves = useMemo(() => (result ? [] : game.legalMoves(state)), [state]);
   const scores = game.scores?.(state);
+
+  // Back button: close whatever overlay is open, otherwise open the menu facing the current player.
+  useEffect(() => {
+    const onBack = () => {
+      if (tutorialEdge) setTutorialEdge(null);
+      else if (menuEdge) setMenuEdge(null);
+      else setMenuEdge(players[current].edge);
+    };
+    addEventListener(BACK_EVENT, onBack);
+    return () => removeEventListener(BACK_EVENT, onBack);
+  }, [tutorialEdge, menuEdge, current]);
 
   useEffect(() => {
     if (result || history.length === 0) deleteSave(save.id);
@@ -93,8 +112,18 @@ export function GameHost({ game, save, onHome, onRematch }: Props) {
         <Menu
           edge={menuEdge}
           onClose={() => setMenuEdge(null)}
+          onHowToPlay={() => { setTutorialEdge(menuEdge); setMenuEdge(null); }}
           onRestart={() => { setHistory([]); setLock(0); setMenuEdge(null); }}
           onHome={onHome}
+        />
+      )}
+      {tutorialEdge && (
+        <Tutorial
+          title={game.name}
+          steps={game.tutorial}
+          edge={tutorialEdge}
+          edges={players.map((p) => p.edge)}
+          onClose={() => setTutorialEdge(null)}
         />
       )}
     </>

@@ -1,6 +1,7 @@
 import type { GameModule } from '../../core/types';
 import { newSeed } from '../../core/random';
 import { UrBoard } from './Board';
+import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { UrMove, UrOptions, UrState } from './rules';
 
@@ -8,6 +9,7 @@ export const ur: GameModule<UrState, UrMove, UrOptions> = {
   id: 'ur',
   name: 'Royal Game of Ur',
   description: 'A 4,500-year-old race game. Land on rosettes to roll again; knock rivals back to start.',
+  tutorial,
   minPlayers: 2,
   maxPlayers: 2,
   seatConstraint: 'opposite',

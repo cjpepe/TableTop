@@ -2,6 +2,7 @@ import { h } from 'preact';
 import type { GameModule } from '../../core/types';
 import { newSeed } from '../../core/random';
 import { MazeBoard } from './Board';
+import { tutorial } from './tutorial';
 import { Records } from './Records';
 import * as rules from './rules';
 import type { MazeOptions, MazeState, RunResult } from './rules';
@@ -10,6 +11,7 @@ export const maze: GameModule<MazeState, RunResult, MazeOptions> = {
   id: 'maze',
   name: 'Maze race',
   description: 'Take turns racing through the same maze. Fastest time wins.',
+  tutorial,
   minPlayers: 1,
   maxPlayers: 4,
   noTakeBack: true,

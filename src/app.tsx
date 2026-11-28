@@ -5,12 +5,12 @@ import { enterFullscreen } from './core/device';
 import { getGame } from './games';
 import { Home } from './shell/Home';
 import { Setup } from './shell/Setup';
-import { GameHost } from './shell/GameHost';
+import { BACK_EVENT, GameHost } from './shell/GameHost';
 
 type Route =
   | { screen: 'home' }
   | { screen: 'setup'; game: AnyGame }
-  | { screen: 'play'; game: AnyGame; save: SavedGame };
+  | { screen: 'play'; game: AnyGame; save: SavedGame; showTutorial?: boolean };
 
 export function App() {
   const [route, setRoute] = useState<Route>({ screen: 'home' });
@@ -38,9 +38,9 @@ export function App() {
         <Setup
           game={route.game}
           onBack={home}
-          onStart={(players, options) => {
+          onStart={(players, options, showTutorial) => {
             enterFullscreen();
-            setRoute({ screen: 'play', game: route.game, save: newSave(route.game.id, options, players) });
+            setRoute({ screen: 'play', game: route.game, save: newSave(route.game.id, options, players), showTutorial });
           }}
         />
       );
@@ -52,7 +52,9 @@ export function App() {
         const options = game.prepareOptions ? game.prepareOptions(save.options) : save.options;
         setRoute({ screen: 'play', game, save: newSave(game.id, options, players) });
       };
-      return <GameHost key={save.id} game={game} save={save} onHome={home} onRematch={rematch} />;
+      return (
+        <GameHost key={save.id} game={game} save={save} showTutorial={route.showTutorial} onHome={home} onRematch={rematch} />
+      );
     }
   }
 }
@@ -61,8 +63,8 @@ export function App() {
  * Android back button / edge-swipe handling. Off the home screen we keep one extra
  * history entry so "back" doesn't close the app:
  *  - in setup, back returns home;
- *  - in a game, back is ignored (a stray edge swipe at the table shouldn't end the game);
- *    leave through the in-game menu instead.
+ *  - in a game, back never leaves (a stray edge swipe at the table shouldn't end the game);
+ *    it opens/closes the in-game menu instead (GameHost listens for BACK_EVENT).
  */
 function useBackGuard(routeRef: { current: Route }, goHome: () => void) {
   const guarded = useRef(false);
@@ -86,6 +88,7 @@ function useBackGuard(routeRef: { current: Route }, goHome: () => void) {
       if (routeRef.current.screen === 'play') {
         history.pushState({ guard: true }, '');
         guarded.current = true;
+        dispatchEvent(new Event(BACK_EVENT));
       } else {
         goHome();
       }

@@ -427,6 +427,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 18px;
 }
 
+/* ---------- Tutorial ---------- */
+
+.tutorial {
+  position: relative;
+  transform: rotate(var(--rot));
+  transition: transform 350ms ease;
+  width: min(86vmin, 560px);
+  padding: 22px 24px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: clamp(17px, 2.9vmin, 24px);
+}
+.tutorial__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.tutorial__title { margin: 14px 0 8px; font-size: 1.35em; }
+.tutorial__text { margin: 0; line-height: 1.45; min-height: 5.8em; }
+.tutorial__dots { display: flex; justify-content: center; gap: 7px; margin: 16px 0; }
+.tutorial__dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+.tutorial__dots span.on { background: var(--accent); }
+.tutorial__actions { display: flex; justify-content: space-between; gap: 12px; }
+.tutorial__actions .btn { flex: 1; }
+.tutorial__skip { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--muted); font-size: 0.8em; }
+
 /* ---------- Screens (home, setup) ---------- */
 
 .screen {

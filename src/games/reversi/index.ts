@@ -1,5 +1,6 @@
 import type { GameModule } from '../../core/types';
 import { ReversiBoard } from './Board';
+import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { ReversiState } from './rules';
 
@@ -7,6 +8,7 @@ export const reversi: GameModule<ReversiState, number, Record<string, never>> = 
   id: 'reversi',
   name: 'Reversi',
   description: 'Trap your opponent’s discs between yours to flip them. Most discs wins.',
+  tutorial,
   minPlayers: 2,
   maxPlayers: 2,
   defaultOptions: {},

@@ -1,6 +1,7 @@
 import type { GameModule } from '../../core/types';
 import { newSeed } from '../../core/random';
 import { BackgammonBoard } from './Board';
+import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { BgMove, BgOptions, BgState } from './rules';
 
@@ -8,6 +9,7 @@ export const backgammon: GameModule<BgState, BgMove, BgOptions> = {
   id: 'backgammon',
   name: 'Backgammon',
   description: 'Race all 15 checkers home and off the board. Hit lone checkers to send them back.',
+  tutorial,
   minPlayers: 2,
   maxPlayers: 2,
   seatConstraint: 'opposite',

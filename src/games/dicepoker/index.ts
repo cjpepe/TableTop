@@ -1,6 +1,7 @@
 import type { GameModule } from '../../core/types';
 import { newSeed } from '../../core/random';
 import { DicePokerBoard } from './Board';
+import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { DicePokerMove, DicePokerOptions, DicePokerState } from './rules';
 
@@ -8,6 +9,7 @@ export const dicepoker: GameModule<DicePokerState, DicePokerMove, DicePokerOptio
   id: 'dicepoker',
   name: 'Dice Poker',
   description: 'Roll five dice up to three times and fill your 13-box scorecard. Highest total wins.',
+  tutorial,
   minPlayers: 1,
   maxPlayers: 4,
   defaultOptions: { seed: 0 },

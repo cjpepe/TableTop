@@ -1,5 +1,6 @@
 import type { GameModule } from '../../core/types';
 import { CheckersBoard } from './Board';
+import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { CheckersMove, CheckersOptions, CheckersState } from './rules';
 
@@ -7,6 +8,7 @@ export const checkers: GameModule<CheckersState, CheckersMove, CheckersOptions> 
   id: 'checkers',
   name: 'Checkers',
   description: 'Jump and capture all your opponent’s pieces. Reach the far side to crown a king.',
+  tutorial,
   minPlayers: 2,
   maxPlayers: 2,
   seatConstraint: 'opposite',

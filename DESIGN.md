@@ -148,6 +148,12 @@ Engine hooks added for it (optional on `GameModule`): `prepareOptions` (random s
 4. Reversi, then Checkers.
 5. Polish: wake lock, fullscreen, end-game overlays, remembered players.
 
+## Tutorials & How to play
+Every game module has a required `tutorial` (short, kid-friendly steps: goal, a turn, special rules, a tip). Setup has a **Show tutorial / Skip** choice, defaulting to Show the first time a game is played on this device. The tutorial panel shows one step at a time (Back / Next / Skip / "Let's play!") and has a **Turn ↻** button that passes it to the next occupied seat so everyone can read it. The in-game menu has **How to play**, which opens the same panel facing whoever opened the menu.
+
+**Back button in a game** opens the menu facing the current player; back again closes the menu (or tutorial). It never leaves the game.
+
 ## Open / Later
+- **Saved player profiles**: save named profiles (e.g. Mom, Dad, Kid A, Kid B) and quick-select them in setup instead of typing names. Each profile has a custom icon used in-game where it makes sense (tic-tac-toe marks, maze marker, etc.).
 - Trivia (bundled offline bank) — v2.
 - Simple AI opponent for odd player counts.

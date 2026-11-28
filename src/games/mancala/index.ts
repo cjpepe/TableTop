@@ -1,5 +1,6 @@
 import type { GameModule } from '../../core/types';
 import { MancalaBoard } from './Board';
+import { tutorial } from './tutorial';
 import * as rules from './rules';
 import type { MancalaOptions, MancalaState } from './rules';
 
@@ -7,6 +8,7 @@ export const mancala: GameModule<MancalaState, number, MancalaOptions> = {
   id: 'mancala',
   name: 'Mancala',
   description: 'Sow seeds around the board. Land in your store to go again; capture from empty pits.',
+  tutorial,
   minPlayers: 2,
   maxPlayers: 2,
   seatConstraint: 'opposite',
