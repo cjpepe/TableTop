@@ -290,6 +290,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mem-card--miss .mem-card__front { border-color: var(--danger); }
 .mem-card__owner { position: absolute; top: 6%; right: 6%; width: 22%; height: 22%; }
 
+/* Nine Men's Morris */
+.mr-point { cursor: pointer; }
+.mr-remove { animation: pulse 900ms ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+
 .ck-lifted { filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.6)); pointer-events: none; }
 
 /* Bar hugging the board edge nearest the active player. */

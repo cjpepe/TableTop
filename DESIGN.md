@@ -106,6 +106,9 @@ Rotation per edge: S=0°, W=90°, N=180°, E=270°.
 - Dice tray and controls rotate to face the current player. Tap dice to set aside (selection score shown live), then **Roll N** or **Bank**. Hot dice → roll all six. Farkle → points lost, tap **Next player**. Scoring reference available in-game.
 - Rolls are seeded by (game seed, roll number) so replay/resume reproduces them. **No take-back**, since undoing a roll would let a player peek at the next dice.
 
+## Nine Men's Morris
+2 players, any seats (board is symmetric). Place 9 pieces each, then move along lines; three in a row (a mill) removes an opposing piece not in a mill (any piece if all are). Flying at 3 pieces is a setup option (on by default). Lose with fewer than 3 pieces or no legal move; 50 moves each without a capture is a draw. Each step (place/move, then remove) is its own move, so take-back steps back one at a time.
+
 ## Memory
 2–4 players; 16, 30 or 36 cards (4×4, 6×5, 6×6) with emoji pictures, shuffled from a seed set at setup. Flip two cards: a match scores the pair (owner's color + mark on the cards) and keeps the turn; a miss leaves both face up until anyone taps the board, then the turn passes. Face-up pictures rotate to face the current player. No take-back (undoing a flip would let you peek).
 

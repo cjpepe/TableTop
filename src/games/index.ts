@@ -7,8 +7,9 @@ import { maze } from './maze';
 import { mancala } from './mancala';
 import { farkle } from './farkle';
 import { memory } from './memory';
+import { morris } from './morris';
 
-export const GAMES: AnyGame[] = [tictactoe, dots, reversi, checkers, mancala, memory, farkle, maze];
+export const GAMES: AnyGame[] = [tictactoe, dots, reversi, checkers, morris, mancala, memory, farkle, maze];
 
 export function getGame(id: string): AnyGame | undefined {
   return GAMES.find((g) => g.id === id);
