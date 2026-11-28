@@ -307,6 +307,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ur-label { font-size: 2.8px; fill: var(--muted); font-weight: 600; }
 .ur-die { fill: #e8dcc0; stroke: #8a7a5a; stroke-width: 0.25; }
 
+/* Fox and Geese */
+.fg-point { cursor: pointer; }
+.fg-last { fill: #ffd76a; opacity: 0.16; }
+
 .ck-lifted { filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.6)); pointer-events: none; }
 
 /* Bar hugging the board edge nearest the active player. */

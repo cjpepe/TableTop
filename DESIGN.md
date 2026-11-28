@@ -112,6 +112,9 @@ Rotation per edge: S=0°, W=90°, N=180°, E=270°.
 ## Royal Game of Ur
 Finkel rules. 2 players, opposite seats (board rotated so each private lane faces its owner). 7 pieces; four binary pyramid dice (0–4). Path: 4 private squares, 8 shared, 2 private, then exact roll to bear off. Rosettes (4, 8, 14) give another roll; the central rosette is safe. Landing on an opponent in the shared lane sends it back. Rolling 0 or having no move passes the turn (dice stay visible with the reason). Tap Roll, then tap a highlighted piece or the waiting pile. Dice are seeded per roll number, so take-back can't change a roll.
 
+## Fox and Geese
+33-point cross board, orthogonal lines only. 2 players, opposite seats; Player 1 = geese (move first, board rotated so they start nearest), Player 2 = fox; rematch swaps roles. 13 geese (balanced) or 17 (easier for geese). Geese move forward or sideways; the fox moves any direction and captures by jumping, continuing to jump while it can. Geese win by trapping the fox; the fox wins when fewer than 4 geese remain or the geese can't move; 75 moves each without a capture is a draw. Strips always show each player's role.
+
 ## Memory
 2–4 players; 16, 30 or 36 cards (4×4, 6×5, 6×6) with emoji pictures, shuffled from a seed set at setup. Flip two cards: a match scores the pair (owner's color + mark on the cards) and keeps the turn; a miss leaves both face up until anyone taps the board, then the turn passes. Face-up pictures rotate to face the current player. No take-back (undoing a flip would let you peek).
 
