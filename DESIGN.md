@@ -118,6 +118,9 @@ Finkel rules. 2 players, opposite seats (board rotated so each private lane face
 ## Dice Poker
 Classic 13-box five-dice scorecard game, 1–4 players. Up to three rolls per turn, tapping dice to hold between rolls, then fill one empty box: Ones–Sixes (35 bonus at 63+), 3/4 of a kind (sum), Full house 25, Small straight 30, Large straight 40, Five of a kind 50, Chance. An extra five of a kind (after scoring 50) earns +100 and acts as a joker for full house/straights. The current player's dice and scorecard face them; empty boxes preview what the dice would score. Take-back works for a scoring choice but not a roll (`canUndo` hook). Each die slot has its own seeded stream, so holds don't change other dice.
 
+## Backgammon
+Single game, no doubling cube or gammons. 2 players, opposite seats; board rotated so player 1's home board is at their bottom-right. Opening roll (one die each, ties re-rolled) decides who starts with those dice. Full movement rules: bar entry first, hitting blots, doubles = four moves, must play both dice if any sequence allows (larger die if only one), bearing off with exact or higher die from the highest point; bearing off the last checker counts as using all dice. Tap a checker stack (or the bar) then a highlighted point or the tray. Each checker move is its own step for take-back. Strips show pip counts.
+
 ## Memory
 2–4 players; 16, 30 or 36 cards (4×4, 6×5, 6×6) with emoji pictures, shuffled from a seed set at setup. Flip two cards: a match scores the pair (owner's color + mark on the cards) and keeps the turn; a miss leaves both face up until anyone taps the board, then the turn passes. Face-up pictures rotate to face the current player. No take-back (undoing a flip would let you peek).
 

@@ -11,9 +11,10 @@ import { morris } from './morris';
 import { ur } from './ur';
 import { foxgeese } from './foxgeese';
 import { dicepoker } from './dicepoker';
+import { backgammon } from './backgammon';
 
 export const GAMES: AnyGame[] = [
-  tictactoe, dots, reversi, checkers, morris, foxgeese, mancala, ur, memory, farkle, dicepoker, maze,
+  tictactoe, dots, reversi, checkers, morris, foxgeese, mancala, backgammon, ur, memory, farkle, dicepoker, maze,
 ];
 
 export function getGame(id: string): AnyGame | undefined {

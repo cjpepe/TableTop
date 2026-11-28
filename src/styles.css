@@ -356,6 +356,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dp-row__val { font-weight: 700; font-variant-numeric: tabular-nums; }
 .dp-row:not(.dp-row--filled):not(.dp-row--sum) .dp-row__val { color: var(--player-color); }
 
+/* Backgammon */
+.bg-board { fill: #3b2f25; }
+.bg-bar { fill: #2a211a; }
+.bg-tri--a { fill: #c9b38a; }
+.bg-tri--b { fill: #7a4a3a; }
+.bg-point { cursor: pointer; }
+.bg-tray { fill: #2a211a; stroke: var(--border); stroke-width: 0.3; }
+.bg-count { font-size: 3px; font-weight: 800; fill: #0b1220; pointer-events: none; }
+.bg-roll { font-size: 3.6px; font-weight: 800; fill: #0b1220; pointer-events: none; }
+.bg-note { font-size: 2.6px; fill: #f4f1ea; font-weight: 600; }
+
 .ck-lifted { filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.6)); pointer-events: none; }
 
 /* Bar hugging the board edge nearest the active player. */
