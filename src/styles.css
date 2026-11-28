@@ -311,6 +311,51 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fg-point { cursor: pointer; }
 .fg-last { fill: #ffd76a; opacity: 0.16; }
 
+/* Dice Poker */
+.dp {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2cqmin;
+  padding: 3.5cqmin 4cqmin;
+  background: var(--surface);
+  border-radius: 5%;
+  transform: rotate(var(--rot));
+  transition: transform 450ms ease;
+  font-size: 3.3cqmin;
+}
+.dp .btn { font-size: 1em; min-height: 2.5em; }
+.dp .die { width: 11.5cqmin; height: 11.5cqmin; }
+.dp__head { width: 100%; display: flex; justify-content: space-between; align-items: baseline; }
+.dp__dice { display: flex; gap: 2.5cqmin; min-height: 13cqmin; align-items: center; }
+.dp__actions { display: flex; flex-direction: column; align-items: center; gap: 0.8cqmin; }
+.dp__card { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 3cqmin; }
+.dp__col { display: flex; flex-direction: column; gap: 0.6cqmin; }
+.dp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 5.4cqmin;
+  padding: 0 1.4cqmin;
+  border-radius: 1.2cqmin;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+}
+.dp-row:disabled { cursor: default; }
+.dp-row:not(:disabled) { color: var(--text); }
+.dp-row:not(:disabled):active { filter: brightness(1.25); }
+.dp-row--good:not(:disabled) { border-color: var(--player-color); }
+.dp-row--filled { background: transparent; color: var(--text); }
+.dp-row--sum { background: transparent; border-style: dashed; font-size: 0.9em; }
+.dp-row__val { font-weight: 700; font-variant-numeric: tabular-nums; }
+.dp-row:not(.dp-row--filled):not(.dp-row--sum) .dp-row__val { color: var(--player-color); }
+
 .ck-lifted { filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.6)); pointer-events: none; }
 
 /* Bar hugging the board edge nearest the active player. */

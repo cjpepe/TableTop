@@ -50,7 +50,9 @@ export function GameHost({ game, save, onHome, onRematch }: Props) {
 
   // Take-back: the last mover may undo their moves one at a time, but only moves from the
   // current turn (since `lock`). Not available once the game has ended.
-  const lastMover = !game.noTakeBack && history.length > lock ? history[history.length - 1].p : null;
+  const lastEntry = history.length > lock ? history[history.length - 1] : null;
+  const lastMover =
+    lastEntry && !game.noTakeBack && (game.canUndo?.(lastEntry.m) ?? true) ? lastEntry.p : null;
   const takeBack = () => setHistory(history.slice(0, -1));
 
   // After the game, show the result label alongside any game-specific status (e.g. a run time).

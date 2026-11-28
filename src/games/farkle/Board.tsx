@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { BoardProps } from '../../core/types';
 import { EDGE_ROTATION } from '../../core/seats';
+import { Die } from '../../shell/Die';
 import { scoreDice, selectionScore, type FarkleMove, type FarkleState } from './rules';
 
 type Props = BoardProps<FarkleState, FarkleMove>;
@@ -89,27 +90,6 @@ export function FarkleBoard({ state, players, current, onMove }: Props) {
         </>
       )}
     </div>
-  );
-}
-
-const PIPS: Record<number, number[]> = {
-  1: [4],
-  2: [0, 8],
-  3: [0, 4, 8],
-  4: [0, 2, 6, 8],
-  5: [0, 2, 4, 6, 8],
-  6: [0, 2, 3, 5, 6, 8],
-};
-
-function Die({ face, selected, small, rolling, onClick }: {
-  face: number; selected?: boolean; small?: boolean; rolling?: boolean; onClick?: () => void;
-}) {
-  const cls = ['die', small && 'die--small', selected && 'die--selected', rolling && 'die--rolling', onClick && 'die--tap']
-    .filter(Boolean).join(' ');
-  return (
-    <button class={cls} onClick={onClick} disabled={!onClick} aria-label={`Die showing ${face}`}>
-      {Array.from({ length: 9 }, (_, k) => <span class={PIPS[face].includes(k) ? 'pip' : ''} />)}
-    </button>
   );
 }
 

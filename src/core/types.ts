@@ -48,6 +48,8 @@ export interface GameModule<S, M, O> {
   acceptsMove?(state: S, move: M): boolean;
   /** Disable take-back (e.g. timed runs). */
   noTakeBack?: boolean;
+  /** Per-move take-back filter (e.g. allow undoing a scoring choice but not a dice roll). */
+  canUndo?(move: M): boolean;
   init(players: Player[], options: O): S;
   currentPlayer(state: S): number;
   legalMoves(state: S): M[];

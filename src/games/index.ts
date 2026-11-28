@@ -10,8 +10,11 @@ import { memory } from './memory';
 import { morris } from './morris';
 import { ur } from './ur';
 import { foxgeese } from './foxgeese';
+import { dicepoker } from './dicepoker';
 
-export const GAMES: AnyGame[] = [tictactoe, dots, reversi, checkers, morris, foxgeese, mancala, ur, memory, farkle, maze];
+export const GAMES: AnyGame[] = [
+  tictactoe, dots, reversi, checkers, morris, foxgeese, mancala, ur, memory, farkle, dicepoker, maze,
+];
 
 export function getGame(id: string): AnyGame | undefined {
   return GAMES.find((g) => g.id === id);
