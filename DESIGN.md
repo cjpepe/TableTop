@@ -98,6 +98,14 @@ Rotation per edge: S=0°, W=90°, N=180°, E=270°.
 | Checkers | 2 | opposite | American rules; forced capture toggle; multi-jump continues same turn (each hop is its own move, so take-back steps back per hop); crowning ends the turn; 40-move no-progress draw; board rotates so each player's home row faces them; tap or drag |
 | Reversi | 2 | any | Standard 8×8; auto-pass when no legal move (skipped player's strip says so); show legal-move hints |
 
+## Mancala (Kalah)
+2 players, opposite seats; board rotated so each player's row and store face them. 6 pits a side, 3–6 seeds per pit (4 standard). Tap one of your pits to sow counter-clockwise, skipping the opponent's store. Last seed in your store → go again. Last seed in an empty pit on your side with seeds opposite → capture both. Game ends when either row is empty; remaining seeds go to their row's owner. Pit counts face the row's owner; sown pits are highlighted.
+
+## Farkle
+2–4 players, play to 2,500 / 5,000 / 10,000. Common modern scoring (1 = 100, 5 = 50, three 1s = 1,000, three of a kind = 100 × face, 4/5/6 of a kind = 1,000/2,000/3,000, straight / three pairs / four + pair = 1,500, two triplets = 2,500). Final round: once someone reaches the target, everyone else gets one more turn. No get-on-board minimum, no three-farkle penalty.
+- Dice tray and controls rotate to face the current player. Tap dice to set aside (selection score shown live), then **Roll N** or **Bank**. Hot dice → roll all six. Farkle → points lost, tap **Next player**. Scoring reference available in-game.
+- Rolls are seeded by (game seed, roll number) so replay/resume reproduces them. **No take-back**, since undoing a roll would let a player peek at the next dice.
+
 ## Maze race
 Timed, take-turns game (1–4 players), not move-by-move.
 - Everyone in a round runs the **same** random maze (seeded at setup; rematch = new maze). Each runner sees it rotated to face their seat and mirrored for every other runner, so watching an earlier run doesn't give away the route.
