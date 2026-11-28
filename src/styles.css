@@ -367,6 +367,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bg-roll { font-size: 3.6px; font-weight: 800; fill: #0b1220; pointer-events: none; }
 .bg-note { font-size: 2.6px; fill: #f4f1ea; font-weight: 600; }
 
+/* Sprouts */
+.sprouts { touch-action: none; }
+.sp-line { fill: none; stroke: var(--line); stroke-width: 0.7; stroke-linecap: round; stroke-linejoin: round; }
+.sp-line--draft { stroke-width: 0.8; opacity: 0.9; }
+.sp-spot { fill: var(--line); }
+.sp-spot--dead { fill: var(--muted); opacity: 0.6; }
+.sp-controls {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--rot));
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+}
+.sp-controls__bar {
+  /* Only the button takes touches, so lines can still be drawn under the message. */
+  pointer-events: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  font-size: clamp(13px, 2.2vmin, 18px);
+}
+.sp-controls__bar .btn { pointer-events: auto; }
+.sp-msg { color: var(--muted); }
+
 .ck-lifted { filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.6)); pointer-events: none; }
 
 /* Bar hugging the board edge nearest the active player. */

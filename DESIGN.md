@@ -121,6 +121,9 @@ Classic 13-box five-dice scorecard game, 1–4 players. Up to three rolls per tu
 ## Backgammon
 Single game, no doubling cube or gammons. 2 players, opposite seats; board rotated so player 1's home board is at their bottom-right. Opening roll (one die each, ties re-rolled) decides who starts with those dice. Full movement rules: bar entry first, hitting blots, doubles = four moves, must play both dice if any sequence allows (larger die if only one), bearing off with exact or higher die from the highest point; bearing off the last checker counts as using all dice. Tap a checker stack (or the bar) then a highlighted point or the tray. Each checker move is its own step for take-back. Strips show pip counts.
 
+## Sprouts
+2 players, any seats, 2–6 starting spots. Freehand: press on a spot, draw, lift on a spot (or back on the same one for a loop). The app validates every line: max 3 line ends per spot, no crossing other lines or itself, no passing through a spot; illegal lines turn red and are discarded with a message. A new spot appears at the line's midpoint. Normal play (last to move wins). The game auto-ends only when spot counts make it obvious (no spot with 2 free ends and fewer than two with 1); otherwise the stuck player taps **I'm stuck** (twice) and loses. Message bar + button face the current player; only the button takes touches so lines can be drawn under it.
+
 ## Memory
 2–4 players; 16, 30 or 36 cards (4×4, 6×5, 6×6) with emoji pictures, shuffled from a seed set at setup. Flip two cards: a match scores the pair (owner's color + mark on the cards) and keeps the turn; a miss leaves both face up until anyone taps the board, then the turn passes. Face-up pictures rotate to face the current player. No take-back (undoing a flip would let you peek).
 
