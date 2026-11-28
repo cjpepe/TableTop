@@ -16,7 +16,6 @@
 .dp .btn { font-size: 1em; min-height: 2.5em; }
 .dp .die { width: 11.5cqmin; height: 11.5cqmin; }
 .dp__head { width: 100%; display: flex; justify-content: space-between; align-items: baseline; }
-.dp__dice { display: flex; gap: 2.5cqmin; min-height: 13cqmin; align-items: center; }
 .dp__actions { display: flex; flex-direction: column; align-items: center; gap: 0.8cqmin; }
 .dp__card { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 3cqmin; }
 .dp__col { display: flex; flex-direction: column; gap: 0.6cqmin; }

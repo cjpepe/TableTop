@@ -17,3 +17,10 @@
 .die--selected { border-color: var(--player-color); transform: translateY(-1.2cqmin); box-shadow: 0 1.8cqmin 0 color-mix(in srgb, var(--player-color) 50%, #000); }
 .pip { background: var(--die-pip); border-radius: 50%; }
 /* Rolling dice tumble in via shell/motion.tsx (useTumble). */
+
+/* Thrown dice: a fixed-size tray with each die resting at its own spot and angle (useScatter). */
+.dice-tray { position: relative; flex-shrink: 0; }
+.die-spot {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--tilt));
+}

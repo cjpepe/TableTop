@@ -7,6 +7,7 @@ import { Table } from './Table';
 import { PlayerStrip } from './PlayerStrip';
 import { Menu } from './Menu';
 import { Tutorial } from './Tutorial';
+import { Celebration } from './Celebration';
 
 /** Fired by the app when the Android back button/gesture is used during a game. */
 export const BACK_EVENT = 'tabletop-back';
@@ -91,6 +92,10 @@ export function GameHost({ game, save, showTutorial, onHome, onRematch }: Props)
     lastEntry && !game.noTakeBack && (game.canUndo?.(lastEntry.m) ?? true) ? lastEntry.p : null;
   const takeBack = () => commit(latest.current.slice(0, -1));
 
+  // Celebrate a win that just happened (the closing move was made now, not loaded).
+  const [celebrated, setCelebrated] = useState(false);
+  const winners = result?.kind === 'win' && justMoved && !celebrated ? result.winners.map((i) => players[i]) : null;
+
   // After the game, show the result label alongside any game-specific status (e.g. a run time).
   const statusFor = (i: number) => {
     const extra = game.playerStatus?.(state, i);
@@ -125,6 +130,7 @@ export function GameHost({ game, save, showTutorial, onHome, onRematch }: Props)
       <Table seats={seats} active={result ? undefined : { edge: players[current].edge, color: players[current].color }}>
         <Board state={state} players={players} current={current} legalMoves={legalMoves} onMove={onMove} justMoved={justMoved} />
       </Table>
+      {winners && winners.length > 0 && <Celebration winners={winners} edges={players.map((p) => p.edge)} onClose={() => setCelebrated(true)} />}
       {menuEdge && (
         <Menu
           edge={menuEdge}

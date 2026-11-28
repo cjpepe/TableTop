@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { BoardProps } from '../../core/types';
 import { EDGE_ROTATION } from '../../core/seats';
-import { Die } from '../../shell/Die';
+import { Die, useScatter } from '../../shell/Die';
 import { scoreDice, selectionScore, sixDiceCombo, type FarkleMove, type FarkleState } from './rules';
 
 type Props = BoardProps<FarkleState, FarkleMove>;
+
+// Dice tray and die size, in cqmin (die size matches .die in shell/die.css).
+const TRAY_W = 80, TRAY_H = 36, DIE = 13;
 
 /**
  * Dice tray + controls, rotated to face whoever's turn it is.
@@ -21,6 +24,8 @@ export function FarkleBoard({ state, players, current, onMove, justMoved }: Prop
   const valid = selScore > 0;
   const rollCount = state.dice.length - sel.length || 6;
   const toggle = (i: number) => setSel(sel.includes(i) ? sel.filter((x) => x !== i) : [...sel, i]);
+
+  const spots = useScatter(state.rolls, state.dice.length, TRAY_W, TRAY_H, DIE);
 
   const combo = state.phase === 'rolled' ? sixDiceCombo(state.dice) : null;
   const allSelected = sel.length === state.dice.length;
@@ -65,9 +70,10 @@ export function FarkleBoard({ state, players, current, onMove, justMoved }: Prop
             ))}
           </div>
 
-          <div class={`fk__tray ${state.phase === 'farkled' ? 'fk__tray--farkle' : ''}`}>
+          <div class={`dice-tray fk__tray ${state.phase === 'farkled' ? 'fk__tray--farkle' : ''}`}
+            style={{ width: `${TRAY_W}cqmin`, height: `${TRAY_H}cqmin` }}>
             {state.dice.map((f, i) => (
-              <Die key={`${state.rolls}-${i}`} face={f} selected={sel.includes(i)} rolling={freshRoll}
+              <Die key={`${state.rolls}-${i}`} face={f} selected={sel.includes(i)} rolling={freshRoll} at={spots[i]}
                 onClick={state.phase === 'rolled' ? () => toggle(i) : undefined} />
             ))}
           </div>

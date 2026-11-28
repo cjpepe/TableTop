@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { BoardProps } from '../../core/types';
 import { EDGE_ROTATION } from '../../core/seats';
-import { Die } from '../../shell/Die';
+import { Die, useScatter } from '../../shell/Die';
 import {
   BOXES, FIVE, UPPER, UPPER_TARGET, boxScore, isFiveOfAKind, round, upperBonus, upperTotal,
   type DicePokerMove, type DicePokerState,
 } from './rules';
 
 type Props = BoardProps<DicePokerState, DicePokerMove>;
+
+// Dice tray and die size, in cqmin (die size matches `.dp .die` in board.css).
+const TRAY_W = 88, TRAY_H = 25, DIE = 11.5;
 
 /**
  * Current player's dice and scorecard, rotated to face them. Tap dice to hold,
@@ -18,6 +21,8 @@ export function DicePokerBoard({ state, players, current, onMove, justMoved }: P
   const roll = justMoved?.move.t === 'roll' ? justMoved.move : null;
   const [hold, setHold] = useState<boolean[]>(Array(5).fill(false));
   useEffect(() => setHold(Array(5).fill(false)), [state.turn, state.dice === null]);
+
+  const spots = useScatter(state.rolls, 5, TRAY_W, TRAY_H, DIE, roll?.hold);
 
   const me = players[current];
   const card = state.cards[current];
@@ -47,9 +52,9 @@ export function DicePokerBoard({ state, players, current, onMove, justMoved }: P
         <span class="hint">Round {round(state)} of {BOXES.length}</span>
       </div>
 
-      <div class="dp__dice">
+      <div class="dice-tray" style={{ width: `${TRAY_W}cqmin`, height: `${TRAY_H}cqmin` }}>
         {(dice ?? [0, 0, 0, 0, 0]).map((f, i) => (
-          <Die key={`${state.rolls}-${i}`} face={f} selected={hold[i]} rolling={!!roll && !roll.hold[i]}
+          <Die key={`${state.rolls}-${i}`} face={f} selected={hold[i]} rolling={!!roll && !roll.hold[i]} at={spots[i]}
             onClick={dice && canRoll ? () => setHold(hold.map((h, k) => (k === i ? !h : h))) : undefined} />
         ))}
       </div>

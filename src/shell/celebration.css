@@ -1,0 +1,62 @@
+/* Win overlay. Transparent to taps except the banners, so Rematch/Home stay usable. */
+.celebrate {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.celebrate__sky {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  transform: translate(-50%, -50%) rotate(var(--rot));
+}
+/* Rotated a quarter turn: swap dimensions so it still fills the screen. */
+.celebrate__sky--side { width: 100vh; height: 100vw; }
+
+.celebrate__spot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform:
+    translate(-50%, -50%)
+    translate(calc(var(--dx) * var(--nudge)), calc(var(--dy) * var(--nudge)))
+    rotate(var(--rot));
+}
+/* Two seats facing each other: each copy in its own half. */
+.celebrate { --nudge: 20vmin; --banner-size: clamp(24px, 5.5vmin, 52px); --banner-width: 70vmin; }
+/* Seats on both axes: smaller copies pushed further out, so the four arms of the cross clear each other. */
+.celebrate--compact { --nudge: 29vmin; --banner-size: clamp(18px, 3.8vmin, 38px); --banner-width: 40vmin; }
+
+.celebrate__banner {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+  padding: 0.55em 1.4em 0.65em;
+  max-width: var(--banner-width);
+  font-size: calc(var(--banner-size) * var(--font-scale));
+  font-weight: 800;
+  color: var(--text);
+  background: color-mix(in srgb, var(--player-color) 22%, var(--surface));
+  border: 3px solid var(--player-color);
+  border-radius: calc(var(--radius) * 2);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--player-color) 25%, transparent), 0 0 48px var(--player-color);
+  animation: banner-in 600ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.celebrate__badges { display: flex; gap: 0.2em; }
+.celebrate__title { text-align: center; line-height: 1.15; overflow-wrap: anywhere; }
+.celebrate__name { font-size: 0.55em; color: var(--player-color); text-align: center; }
+
+@keyframes banner-in {
+  from { transform: scale(0.2) rotate(-8deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebrate__banner { animation: none; }
+}
