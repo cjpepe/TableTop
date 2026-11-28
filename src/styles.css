@@ -295,6 +295,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mr-remove { animation: pulse 900ms ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.35; } }
 
+/* Royal Game of Ur */
+.ur-sq { fill: #3a4258; stroke: #56607c; stroke-width: 0.3; }
+.ur-rosette ellipse, .ur-rosette circle { fill: none; stroke: #ffd76a; stroke-width: 0.45; opacity: 0.8; }
+.ur-pile { fill: rgba(255, 255, 255, 0.05); stroke: var(--border); stroke-width: 0.3; }
+.ur-pile--movable { stroke: var(--player-color); stroke-width: 0.7; }
+.ur-tap { cursor: pointer; }
+.ur-movable { animation: pulse 1100ms ease-in-out infinite; }
+.ur-roll { fill: var(--player-color); }
+.ur-roll-text { font-size: 4.2px; font-weight: 800; fill: #0b1220; pointer-events: none; }
+.ur-label { font-size: 2.8px; fill: var(--muted); font-weight: 600; }
+.ur-die { fill: #e8dcc0; stroke: #8a7a5a; stroke-width: 0.25; }
+
 .ck-lifted { filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.6)); pointer-events: none; }
 
 /* Bar hugging the board edge nearest the active player. */
